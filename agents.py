@@ -30,6 +30,12 @@ import config
 # ---------------------------------------------------------------------------
 _client: genai.Client | None = None
 
+FALLBACK_MODELS = [
+    config.MODEL_NAME,
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+]
+
 
 def get_client() -> genai.Client:
     """Tekil (singleton) Gemini istemcisi döndürür."""
@@ -45,19 +51,28 @@ def get_client() -> genai.Client:
 
 
 def _generate(contents: str, cfg: types.GenerateContentConfig):
-    """Tekrar denemeli model çağrısı."""
+    """Yedek model destekli ve tekrar denemeli model çağrısı."""
     last_err: Exception | None = None
-    for attempt in range(1, config.MAX_RETRIES + 1):
-        try:
-            return get_client().models.generate_content(
-                model=config.MODEL_NAME, contents=contents, config=cfg
-            )
-        except Exception as err:  # noqa: BLE001 — ağ/kota hataları için geniş yakalama
-            last_err = err
-            print(f"  ! Model çağrısı başarısız (deneme {attempt}/{config.MAX_RETRIES}): {err}")
-            if attempt < config.MAX_RETRIES:
-                time.sleep(config.RETRY_BACKOFF_SECONDS * attempt)
-    raise RuntimeError(f"Model çağrısı {config.MAX_RETRIES} denemede başarısız oldu: {last_err}")
+    models_to_try = list(dict.fromkeys(FALLBACK_MODELS))
+
+    for model_name in models_to_try:
+        for attempt in range(1, config.MAX_RETRIES + 1):
+            try:
+                return get_client().models.generate_content(
+                    model=model_name, contents=contents, config=cfg
+                )
+            except Exception as err:  # noqa: BLE001 — ağ/kota hataları için geniş yakalama
+                last_err = err
+                err_str = str(err)
+                print(f"  ! [{model_name}] çağrı başarısız (deneme {attempt}/{config.MAX_RETRIES}): {err}")
+                # Arama aracı kota hatası verirse veya 503/429 varsa hızlıca sonraki adıma geç
+                if "429" in err_str or "RESOURCE_EXHAUSTED" in err_str:
+                    break
+                if attempt < config.MAX_RETRIES:
+                    time.sleep(config.RETRY_BACKOFF_SECONDS * attempt)
+        print(f"  -> [{model_name}] atlanıyor, sıradaki yedek modele geçiliyor...")
+
+    raise RuntimeError(f"Tüm modeller başarısız oldu: {last_err}")
 
 
 def _parse_json(text: str) -> dict[str, Any]:
@@ -95,7 +110,7 @@ def sanitize_svg(raw: str) -> str:
     if "viewBox" not in svg:
         svg = svg.replace("<svg", '<svg viewBox="0 0 800 500"', 1)
     if "xmlns=" not in svg:
-        svg = svg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"', 1)
+        svg = svg.replace("<svg", '<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)"', 1)
     return svg.strip()
 
 
@@ -203,7 +218,7 @@ SVG_SYSTEM = """Sen teknik illüstrasyon uzmanı bir mühendislik çizerisin. Ya
 bağımsız (standalone) tek bir SVG belgesi üretirsin.
 
 SVG kuralları:
-- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"> ile başla.
+- <svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" viewBox="0 0 800 500"> ile başla.
 - <script>, <foreignObject>, dış görsel/font bağlantısı, olay öznitelikleri KULLANMA.
 - Arka plan: koyu lacivert (#0f1724) dolgu dikdörtgen. Çizgiler: #e8e1d3 (fildişi),
   vurgu: #f2a516 (iş makinesi sarısı), ikincil vurgu: #4fb3bf (petrol mavisi), uyarı: #e05a47.
@@ -296,3 +311,4 @@ Yalnızca şu JSON'u döndür:
         "svg": svg,
         "diagram_caption": str(data.get("diagram_caption") or "").strip(),
     }
+    
