@@ -2,11 +2,6 @@
 Makine Ajansı — Yapılandırma
 =============================
 Günlük "Ağır İş Makineleri & Saha Mühendisliği" bülteninin merkezi ayarları.
-
-API anahtarı yalnızca GEMINI_API_KEY ortam değişkeninden okunur:
-  - GitHub Actions: depo ayarlarındaki GEMINI_API_KEY secret'ı
-  - Yerel çalışma: ortam değişkeni veya proje kökündeki .env dosyası
-    (örnek satır: GEMINI_API_KEY=anahtariniz) — .env git'e eklenmez.
 """
 
 import os
@@ -36,7 +31,7 @@ _load_dotenv(BASE_DIR / ".env")
 # Gemini API
 # ---------------------------------------------------------------------------
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
-MODEL_NAME = "gemini-3.8-flash"  # gemini-3.8-flash yeni kullanıcılara kapatıldı (404)
+MODEL_NAME = "gemini-3.8-flash"
 
 # ---------------------------------------------------------------------------
 # Yayın ayarları
@@ -45,14 +40,9 @@ PUBLICATION_NAME = "Makine Ajansı"
 PUBLICATION_SUBTITLE = "Ağır İş Makineleri & Saha Mühendisliği Günlük Bülteni"
 LANGUAGE = "tr"
 
-# Bir "tur" kaç gün sürer? 100. günden sonra 2. tura (ileri seviye) geçilir.
 DAYS_PER_ROUND = 100
-
-# Model çağrılarında tekrar deneme ayarları
 MAX_RETRIES = 3
 RETRY_BACKOFF_SECONDS = 8
-
-# Küresel İstihbarat ajanında Google Arama ile güncel bilgi kullanılsın mı?
 USE_GOOGLE_SEARCH_GROUNDING = True
 
 # ---------------------------------------------------------------------------
@@ -61,12 +51,10 @@ USE_GOOGLE_SEARCH_GROUNDING = True
 SITE_DIR = BASE_DIR / "site"
 DATA_DIR = SITE_DIR / "data"
 ISSUES_FILE = DATA_DIR / "issues.json"
-# file:// ile açıldığında fetch çalışmadığı için aynı verinin JS kopyası
 ISSUES_JS_FILE = DATA_DIR / "issues.js"
 
 # ---------------------------------------------------------------------------
-# Müfredat — 10 maddelik konu havuzu
-# Her gün sıradaki konu seçilir; 10 günde bir havuz başa sarar.
+# Müfredat — 10 maddelik ana konu havuzu
 # ---------------------------------------------------------------------------
 CURRICULUM_TOPICS = [
     "Hidrolik Sistemler: Pompalar, Valfler, Silindirler ve Basınç Yönetimi",
@@ -79,4 +67,20 @@ CURRICULUM_TOPICS = [
     "Saha Güvenliği, İSG Mevzuatı ve Risk Yönetimi",
     "Elektrifikasyon, Hibrit Makineler, Otonomi ve Makine Kontrol Sistemleri (GNSS)",
     "Saha Planlama, Filo Yönetimi, Hakediş ve Maliyet Mühendisliği",
+]
+
+# ---------------------------------------------------------------------------
+# Kaynak Mühendisliği — 10 Modüllük Saha & Atölye Müfredatı
+# ---------------------------------------------------------------------------
+WELDING_MODULES = [
+    "Modül 1: Aşınma Plakaları (Hardox 450/500 / Quard) ve Kova Bıçağı (Cutting Edge) Değişim Kaynağı",
+    "Modül 2: Ekskavatör & Loader Kova Adaptörü ve Tırnak Yuvası Kaynak Prosedürü",
+    "Modül 3: İş Makinesi Bom, Arm ve Ana Şase Yorulma Çatlağı Onarımı (Stop-Hole ve Takviye Levhaları)",
+    "Modül 4: Arazöz Tankı ve Sürekli Sızdıran Su Tesisatı / İnce Sac Sızdırmazlık Kaynakları",
+    "Modül 5: Sert Dolgu (Hardfacing) Uygulamaları: Dozer Bıçakları, Riper Uçları ve Tampon Paso",
+    "Modül 6: Şantiyede Kaynak Sarf Malzemelerinin Saklanması, Bazik Elektrot Kurutma ve Hidrojen Çatlağı Kontrolü",
+    "Modül 7: Açık Saha Koşullarında Örtülü Elektrot (SMAW) ve Özlü Tel (FCAW) Parametre Seçimi ve Rüzgar Koruması",
+    "Modül 8: Dökme Çelik ve Yüksek Mukavemetli İnce Taneli Yapı Çeliklerinin (S690QL) Onarım Kaynağı",
+    "Modül 9: Doğalgaz Deplasesi ve Basınçlı Boru Hattı Kaynakları (API 1104, Kök-Sıcak-Dolgu Pasolar ve NDT)",
+    "Modül 10: Enerji Nakil Hattı Direkleri ve Pilon Ankraj Ayakları Yapısal Çelik Kaynakları (EN 1090 / AWS D1.1)",
 ]
