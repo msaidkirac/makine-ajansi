@@ -1,974 +1,1126 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="paper">
+<html lang="tr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Makine Ajansı — Ağır İş Makineleri, Kaynak &amp; Saha Mühendisliği Günlük Bülteni</title>
-  <meta name="description" content="Makine Ajansı: ağır iş makineleri, hidrolik, vinç, kaynak mühendisliği ve saha mühendisliği üzerine her gün yeni bir sayı." />
-  <meta name="theme-color" content="#f4efe6" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2315140f'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='30' font-weight='700' text-anchor='middle' fill='%23f2a516'%3EMA%3C/text%3E%3C/svg%3E" />
+  <title>Makine Ajansı — Günlük Saha Dergisi &amp; Mühendislik Akademisi</title>
+  <meta name="description" content="Ağır iş makineleri, kaynak tekniği, yağlama & yakıt sistemleri ve saha mühendisliği günlük yayın ve eğitim platformu." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='42' font-family='Inter,sans-serif' font-size='28' font-weight='800' text-anchor='middle' fill='%23f59e0b'%3EMA%3C/text%3E%3C/svg%3E" />
 
-  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)" />
-  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
-  <link href="[https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap](https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap)" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js" defer></script>
 
-  <script src="[https://cdn.jsdelivr.net/npm/marked/marked.min.js](https://cdn.jsdelivr.net/npm/marked/marked.min.js)" defer></script>
-  <script src="[https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js](https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js)" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
 
   <style>
-    :root {
-      --paper: #f4efe6;
-      --paper-2: #ebe4d6;
-      --paper-3: #e2d9c6;
-      --ink: #15140f;
-      --ink-2: #3a372e;
-      --ink-3: #6f6a5c;
-      --rule: #15140f;
-      --rule-soft: rgba(21, 20, 15, .16);
-      --accent: #f2a516;
-      --accent-deep: #c9820a;
-      --rust: #b8432f;
-      --petrol: #2f7f8a;
-      --blueprint: #0f1724;
-      --blueprint-2: #16233a;
-      --sidebar-bg: #15140f;
-      --sidebar-ink: #e8e1d3;
-      --sidebar-ink-2: #9c9584;
-      --sidebar-hover: rgba(242, 165, 22, .1);
-      --shadow: 0 1px 0 rgba(0,0,0,.04), 0 18px 40px -24px rgba(21,20,15,.35);
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .font-serif-editorial { font-family: 'Merriweather', Georgia, serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', Consolas, monospace; }
 
-      --f-display: "Playfair Display", Georgia, "Times New Roman", serif;
-      --f-body: "Source Serif 4", Georgia, serif;
-      --f-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-      --f-mono: "JetBrains Mono", Consolas, monospace;
-
-      --sidebar-w: 340px;
-      --content-w: 1080px;
-      --ease: cubic-bezier(.2, .7, .1, 1);
+    /* Ferah Aydınlık, Sepya ve Gece Temaları */
+    .theme-light {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-col: #e2e8f0;
     }
-
-    [data-theme="night"] {
-      --paper: #12110e;
-      --paper-2: #1b1a15;
-      --paper-3: #26241d;
-      --ink: #ece5d6;
-      --ink-2: #c9c1b0;
-      --ink-3: #8f8877;
-      --rule: #ece5d6;
-      --rule-soft: rgba(236, 229, 214, .14);
-      --sidebar-bg: #0a0a08;
-      --shadow: 0 18px 40px -24px rgba(0,0,0,.8);
+    .theme-sepia {
+      --bg-page: #f4ecd8;
+      --bg-card: #fbf6ea;
+      --bg-subtle: #ebe0c6;
+      --text-main: #2c2416;
+      --text-muted: #5c4f3a;
+      --border-col: #dccfb2;
+    }
+    .theme-dark {
+      --bg-page: #0f172a;
+      --bg-card: #1e293b;
+      --bg-subtle: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-col: #334155;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--f-body);
-      font-size: 18px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      transition: background .4s var(--ease), color .4s var(--ease);
-    }
-    body::before {
-      content: "";
-      position: fixed; inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      opacity: .35;
-      background-image:
-        radial-gradient(rgba(21,20,15,.05) 1px, transparent 1px),
-        radial-gradient(rgba(21,20,15,.035) 1px, transparent 1px);
-      background-size: 3px 3px, 7px 7px;
-      background-position: 0 0, 1px 2px;
-    }
-    [data-theme="night"] body::before { opacity: .12; filter: invert(1); }
+    .themed-page { background-color: var(--bg-page); color: var(--text-main); transition: background-color 0.25s, color 0.25s; }
+    .themed-card { background-color: var(--bg-card); border-color: var(--border-col); }
+    .themed-subtle { background-color: var(--bg-subtle); border-color: var(--border-col); }
+    .themed-muted { color: var(--text-muted); }
 
-    a { color: inherit; }
-    ::selection { background: var(--accent); color: #15140f; }
+    /* Markdown İçerik Biçimlendirmesi */
+    .md-content h3 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--text-main);
+      margin-top: 1.75rem;
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border-col);
+    }
+    .md-content h3:first-child { margin-top: 0; }
+    .md-content p { font-size: 1.03rem; line-height: 1.8; margin-bottom: 1rem; }
+    .md-content ul, .md-content ol { padding-left: 1.35rem; margin-bottom: 1.1rem; }
+    .md-content ul { list-style-type: disc; }
+    .md-content ol { list-style-type: decimal; }
+    .md-content li { margin-bottom: 0.4rem; line-height: 1.75; }
+    .md-content code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-col);
+      padding: 0.12rem 0.4rem;
+      border-radius: 0.35rem;
+    }
+    .md-content pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 1rem 1.2rem;
+      border-radius: 0.75rem;
+      overflow-x: auto;
+      margin: 1.1rem 0;
+      border-left: 4px solid #f59e0b;
+    }
+    .md-content pre code { background: transparent; border: 0; padding: 0; color: inherit; }
+    .md-content blockquote {
+      border-left: 4px solid #f59e0b;
+      background: var(--bg-subtle);
+      padding: 0.75rem 1rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      font-style: italic;
+      margin: 1.1rem 0;
+    }
+    .md-content input[type="checkbox"] { accent-color: #f59e0b; width: 1rem; height: 1rem; margin-right: 0.5rem; }
 
-    #reading-progress {
-      position: fixed; top: 0; left: 0; height: 3px; width: 0;
-      background: linear-gradient(90deg, var(--accent), var(--rust));
-      z-index: 100;
-      transition: width .1s linear;
-    }
-
-    .layout { position: relative; z-index: 1; display: flex; min-height: 100vh; }
-
-    .sidebar {
-      position: fixed; top: 0; left: 0; bottom: 0;
-      width: var(--sidebar-w);
-      background: var(--sidebar-bg);
-      color: var(--sidebar-ink);
-      display: flex; flex-direction: column;
-      z-index: 50;
-      border-right: 1px solid rgba(255,255,255,.06);
-      transition: transform .45s var(--ease);
-    }
-    .sidebar::after {
-      content: ""; position: absolute; top: 0; right: -6px; width: 6px; height: 100%;
-      background: repeating-linear-gradient(-45deg, var(--accent) 0 10px, #15140f 10px 20px);
-      opacity: .9;
-    }
-    .sb-head { padding: 26px 26px 18px; border-bottom: 1px solid rgba(255,255,255,.08); }
-    .sb-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
-    .seal {
-      width: 46px; height: 46px; flex: none;
-      border-radius: 50%;
-      display: grid; place-items: center;
-      background: var(--accent); color: #15140f;
-      font-family: var(--f-display); font-weight: 900; font-size: 18px;
-      box-shadow: inset 0 0 0 3px #15140f, 0 0 0 2px var(--accent);
-    }
-    .sb-brand-name { font-family: var(--f-display); font-weight: 800; font-size: 22px; line-height: 1.05; letter-spacing: .01em; }
-    .sb-brand-sub { font-family: var(--f-ui); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--sidebar-ink-2); margin-top: 4px; }
-
-    .sb-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 20px; }
-    .sb-stat { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07); border-radius: 10px; padding: 10px 8px; text-align: center; }
-    .sb-stat b { display: block; font-family: var(--f-display); font-size: 22px; color: var(--accent); line-height: 1.1; }
-    .sb-stat span { font-family: var(--f-ui); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--sidebar-ink-2); }
-
-    .sb-tools { padding: 16px 26px 10px; }
-    .search { position: relative; }
-    .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; opacity: .55; }
-    .search input {
-      width: 100%;
-      background: rgba(255,255,255,.05);
-      border: 1px solid rgba(255,255,255,.1);
-      color: var(--sidebar-ink);
-      border-radius: 10px;
-      padding: 11px 12px 11px 36px;
-      font-family: var(--f-ui); font-size: 14px;
-      outline: none;
-      transition: border-color .2s, background .2s;
-    }
-    .search input::placeholder { color: var(--sidebar-ink-2); }
-    .search input:focus { border-color: var(--accent); background: rgba(242,165,22,.06); }
-
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-    .chip {
-      font-family: var(--f-ui); font-size: 12px; font-weight: 600;
-      padding: 6px 12px; border-radius: 999px;
-      border: 1px solid rgba(255,255,255,.14);
-      background: transparent; color: var(--sidebar-ink-2);
-      cursor: pointer;
-      transition: all .2s var(--ease);
-    }
-    .chip:hover { color: var(--sidebar-ink); border-color: rgba(255,255,255,.3); }
-    .chip.active { background: var(--accent); color: #15140f; border-color: var(--accent); }
-
-    .sb-list { flex: 1; overflow-y: auto; padding: 4px 14px 24px; scrollbar-width: thin; scrollbar-color: #3a372e transparent; }
-    .sb-list::-webkit-scrollbar { width: 6px; }
-    .sb-list::-webkit-scrollbar-thumb { background: #3a372e; border-radius: 3px; }
-    .sb-month {
-      font-family: var(--f-ui); font-size: 11px; font-weight: 700;
-      letter-spacing: .2em; text-transform: uppercase;
-      color: var(--accent);
-      padding: 18px 12px 8px;
-      display: flex; align-items: center; gap: 10px;
-    }
-    .sb-month::after { content: ""; flex: 1; height: 1px; background: rgba(242,165,22,.25); }
-
-    .issue-link {
-      display: grid; grid-template-columns: 54px 1fr; gap: 12px;
-      width: 100%; text-align: left;
-      background: transparent; border: 0; color: inherit;
-      padding: 12px; border-radius: 12px;
-      cursor: pointer;
-      position: relative;
-      transition: background .2s var(--ease), transform .2s var(--ease);
-    }
-    .issue-link:hover { background: var(--sidebar-hover); transform: translateX(3px); }
-    .issue-link.active { background: rgba(242,165,22,.14); }
-    .issue-link.active::before {
-      content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 3px; background: var(--accent);
-    }
-    .il-no {
-      font-family: var(--f-mono); font-size: 11px; color: var(--sidebar-ink-2);
-      border: 1px solid rgba(255,255,255,.12); border-radius: 8px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 6px 0; line-height: 1.2; height: fit-content;
-    }
-    .il-no b { font-family: var(--f-display); font-size: 20px; color: var(--sidebar-ink); font-weight: 800; }
-    .issue-link.active .il-no { border-color: var(--accent); }
-    .issue-link.active .il-no b { color: var(--accent); }
-    .il-meta { font-family: var(--f-ui); font-size: 11px; color: var(--sidebar-ink-2); letter-spacing: .04em; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .il-round { color: #15140f; background: var(--sidebar-ink-2); border-radius: 4px; padding: 0 5px; font-weight: 700; font-size: 10px; }
-    .il-round.r2 { background: var(--accent); }
-    .il-round.r3 { background: var(--rust); color: #fff; }
-    .il-qa { color: #fff; background: var(--rust); border-radius: 4px; padding: 0 5px; font-weight: 700; font-size: 9.5px; }
-    .il-title { font-family: var(--f-display); font-weight: 600; font-size: 15.5px; line-height: 1.3; margin-top: 3px; color: var(--sidebar-ink);
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .il-topic { font-family: var(--f-ui); font-size: 11.5px; color: var(--sidebar-ink-2); margin-top: 4px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .sb-empty { font-family: var(--f-ui); font-size: 13px; color: var(--sidebar-ink-2); padding: 24px 12px; text-align: center; }
-
-    .sb-foot { padding: 14px 26px; border-top: 1px solid rgba(255,255,255,.08); display: flex; justify-content: space-between; align-items: center; font-family: var(--f-ui); font-size: 11px; color: var(--sidebar-ink-2); }
-    .icon-btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(255,255,255,.06); color: var(--sidebar-ink);
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 999px; padding: 7px 12px;
-      font-family: var(--f-ui); font-size: 12px; font-weight: 600;
-      cursor: pointer; transition: all .2s;
-    }
-    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .icon-btn svg { width: 14px; height: 14px; }
-
-    .main { flex: 1; margin-left: var(--sidebar-w); min-width: 0; }
-    .page { max-width: var(--content-w); margin: 0 auto; padding: 28px 56px 80px; }
-
-    .mobile-bar { display: none; }
-
-    .masthead { text-align: center; padding-top: 10px; }
-    .mh-top {
-      display: flex; justify-content: space-between; align-items: center;
-      font-family: var(--f-ui); font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
-      color: var(--ink-3);
-      padding-bottom: 12px;
-    }
-    .mh-name {
-      font-family: var(--f-display); font-weight: 900;
-      font-size: clamp(54px, 8.4vw, 112px);
-      line-height: .9; letter-spacing: -.02em;
-      margin: 6px 0 10px;
-    }
-    .mh-name .amp { color: var(--accent); font-style: italic; font-weight: 600; }
-    .mh-sub { font-family: var(--f-display); font-style: italic; font-size: clamp(16px, 1.8vw, 21px); color: var(--ink-2); margin: 0 0 18px; }
-    .rule-double { border: 0; border-top: 3px solid var(--rule); border-bottom: 1px solid var(--rule); height: 6px; margin: 0; }
-    .edition-bar {
-      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
-      font-family: var(--f-ui); font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-      padding: 10px 2px;
-      border-bottom: 1px solid var(--rule);
-    }
-    .edition-bar span { display: inline-flex; align-items: center; gap: 8px; }
-    .edition-bar .dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; display: inline-block; }
-    .edition-bar .live { color: var(--rust); }
-    .edition-bar .live .dot { background: var(--rust); animation: pulse 1.8s infinite; }
-    @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(184,67,47,.6); } 50% { box-shadow: 0 0 0 6px rgba(184,67,47,0); } }
-
-    .hero { display: grid; grid-template-columns: 1fr 300px; gap: 48px; padding: 40px 0 34px; border-bottom: 1px solid var(--rule-soft); }
-    .kicker {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-family: var(--f-ui); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
-      color: #15140f; background: var(--accent);
-      padding: 6px 12px 6px 10px;
-      clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
-    }
-    .hero h2 {
-      font-family: var(--f-display); font-weight: 800;
-      font-size: clamp(34px, 4.4vw, 58px); line-height: 1.04; letter-spacing: -.015em;
-      margin: 18px 0 18px;
-      text-wrap: balance;
-    }
-    .deck { font-family: var(--f-body); font-style: italic; font-size: 22px; line-height: 1.45; color: var(--ink-2); margin: 0 0 22px; text-wrap: pretty; }
-    .byline { font-family: var(--f-ui); font-size: 13px; color: var(--ink-3); display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
-    .byline b { color: var(--ink); font-weight: 600; }
-    .terms { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-    .term {
-      font-family: var(--f-mono); font-size: 12px;
-      padding: 5px 10px; border: 1px solid var(--rule-soft); border-radius: 6px;
-      background: var(--paper-2); color: var(--ink-2);
-      transition: all .2s;
-    }
-    .term:hover { border-color: var(--accent); color: var(--ink); transform: translateY(-1px); }
-
-    .curriculum {
-      border: 1px solid var(--rule); padding: 20px;
-      background: var(--paper-2);
-      position: relative;
-      align-self: start;
-      box-shadow: 6px 6px 0 var(--rule);
-    }
-    .curriculum h3 { font-family: var(--f-ui); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 14px; color: var(--ink-3); font-weight: 700; }
-    .gauge { position: relative; width: 150px; height: 150px; margin: 0 auto 12px; }
-    .gauge svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-    .gauge-track { fill: none; stroke: var(--paper-3); stroke-width: 12; }
-    .gauge-fill { fill: none; stroke: var(--accent); stroke-width: 12; stroke-linecap: round; transition: stroke-dashoffset 1.2s var(--ease); }
-    .gauge-label { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
-    .gauge-label b { display: block; font-family: var(--f-display); font-size: 36px; line-height: 1; font-weight: 900; }
-    .gauge-label span { font-family: var(--f-ui); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
-    .seg-wrap { margin-top: 10px; }
-    .seg-title { display: flex; justify-content: space-between; font-family: var(--f-ui); font-size: 11px; color: var(--ink-3); margin-bottom: 6px; letter-spacing: .06em; }
-    .segments { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
-    .segments i { height: 10px; background: var(--paper-3); border-radius: 2px; transition: background .4s; }
-    .segments i.done { background: var(--ink-3); }
-    .segments i.now { background: var(--accent); box-shadow: 0 0 0 2px var(--paper-2), 0 0 0 3px var(--accent); }
-    .cur-note { font-family: var(--f-ui); font-size: 12px; color: var(--ink-2); margin-top: 14px; line-height: 1.5; }
-
-    .section { padding: 44px 0 10px; }
-    .section-head { display: flex; align-items: center; gap: 16px; margin-bottom: 26px; }
-    .section-head .tag {
-      font-family: var(--f-ui); font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
-      display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
-    }
-    .section-head .tag svg { width: 20px; height: 20px; color: var(--accent); }
-    .section-head .line { flex: 1; height: 0; border-top: 1px solid var(--rule); position: relative; }
-    .section-head .line::after { content: ""; position: absolute; left: 0; right: 0; top: 3px; border-top: 1px solid var(--rule-soft); }
-    .section-head .num { font-family: var(--f-display); font-style: italic; font-size: 15px; color: var(--ink-3); white-space: nowrap; }
-
-    .md { color: var(--ink); }
-    .md p { margin: 0 0 1em; text-wrap: pretty; hyphens: auto; }
-    .md h3 {
-      font-family: var(--f-display); font-weight: 800; font-size: 25px; line-height: 1.2;
-      margin: 1.4em 0 .5em; break-after: avoid;
-      padding-top: .6em; border-top: 1px solid var(--rule-soft);
-    }
-    .md h3:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
-    .md h4 { font-family: var(--f-ui); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; margin: 1.4em 0 .4em; }
-    .md strong { font-weight: 600; }
-    .md ul, .md ol { padding-left: 1.3em; margin: 0 0 1.1em; }
-    .md li { margin: .3em 0; }
-    .md li::marker { color: var(--accent-deep); }
-    .md blockquote {
-      margin: 1.4em 0; padding: 4px 0 4px 22px;
-      border-left: 4px solid var(--accent);
-      font-family: var(--f-display); font-style: italic; font-size: 1.15em; color: var(--ink-2);
-    }
-    .md code {
-      font-family: var(--f-mono); font-size: .82em;
-      background: var(--paper-2); border: 1px solid var(--rule-soft);
-      padding: 1px 6px; border-radius: 4px;
-    }
-    .md pre {
-      background: var(--blueprint); color: #e8e1d3;
-      padding: 18px 20px; border-radius: 10px; overflow-x: auto;
-      border-left: 4px solid var(--accent);
-      break-inside: avoid;
-      font-size: 15px;
-    }
-    .md pre code { background: none; border: 0; padding: 0; color: inherit; font-size: .9em; }
-    .md table { width: 100%; border-collapse: collapse; margin: 1.2em 0; font-family: var(--f-ui); font-size: 14px; break-inside: avoid; }
-    .md th { text-align: left; border-bottom: 2px solid var(--rule); padding: 8px 10px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
-    .md td { border-bottom: 1px solid var(--rule-soft); padding: 8px 10px; }
-    .md tr:hover td { background: var(--paper-2); }
-    .md hr { border: 0; text-align: center; margin: 2em 0; }
-    .md hr::after { content: "◆ ◆ ◆"; color: var(--accent-deep); letter-spacing: .6em; font-size: 12px; }
-    .md a { color: var(--petrol); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-    .md input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; margin-right: 8px; vertical-align: -2px; }
-    .md li:has(> input[type="checkbox"]) { list-style: none; margin-left: -1.3em; }
-
-    .intel .md { column-count: 2; column-gap: 44px; column-rule: 1px solid var(--rule-soft); }
-    .intel .md h3 { break-before: auto; }
-    .intel .md > h3:first-child + p::first-letter,
-    .academy .md > p:first-of-type::first-letter {
-      float: left;
-      font-family: var(--f-display); font-weight: 900;
-      font-size: 4.4em; line-height: .82;
-      padding: 6px 10px 0 0;
-      color: var(--accent-deep);
-    }
-
-    /* Kaynak Mühendisliği Özel Kutusu */
-    .welding-box {
-      background: var(--paper-2);
-      border: 1px solid var(--rule);
-      border-left: 6px solid var(--rust);
-      border-radius: 12px;
-      padding: 30px 34px;
-      box-shadow: var(--shadow);
-    }
-    .welding-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-family: var(--f-ui); font-size: 11.5px; font-weight: 700;
-      letter-spacing: .14em; text-transform: uppercase;
-      padding: 5px 12px; border-radius: 6px;
-      background: var(--rust); color: #fff;
-      margin-bottom: 18px;
-    }
-    .welding-badge.mod { background: #15140f; color: var(--accent); }
-    .welding-box .md { max-width: 780px; font-size: 18.5px; }
-
-    .figure {
-      margin: 10px 0 36px;
-      background: var(--blueprint);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      position: relative;
-      color: #e8e1d3;
-    }
-    .figure-bar {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 18px;
-      font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase;
-      border-bottom: 1px solid rgba(232,225,211,.12);
-      background: var(--blueprint-2);
-    }
-    .figure-bar .lights { display: flex; gap: 6px; }
-    .figure-bar .lights i { width: 9px; height: 9px; border-radius: 50%; background: #3b4a63; }
-    .figure-bar .lights i:first-child { background: var(--accent); }
-    .figure-canvas {
-      padding: 22px;
-      background-image:
-        linear-gradient(rgba(79,179,191,.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(79,179,191,.07) 1px, transparent 1px),
-        linear-gradient(rgba(79,179,191,.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(79,179,191,.035) 1px, transparent 1px);
-      background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
-      cursor: zoom-in;
-    }
-    .figure-canvas svg { display: block; width: 100%; height: auto; max-height: 640px; }
-    .figure figcaption {
-      padding: 14px 20px 18px;
-      font-family: var(--f-body); font-style: italic; font-size: 15.5px; color: #c9c1b0;
-      border-top: 1px solid rgba(232,225,211,.1);
-    }
-    .figure figcaption b { font-style: normal; font-family: var(--f-ui); font-size: 11px; letter-spacing: .18em; color: var(--accent); margin-right: 10px; }
-    .figure-empty { padding: 60px 20px; text-align: center; font-family: var(--f-ui); font-size: 13px; color: #8f8877; }
-
-    .lightbox {
-      position: fixed; inset: 0; z-index: 200;
-      background: rgba(10, 12, 18, .92);
-      display: none; align-items: center; justify-content: center;
-      padding: 4vh 4vw; cursor: zoom-out;
-      backdrop-filter: blur(6px);
-    }
-    .lightbox.open { display: flex; animation: fadeIn .25s var(--ease); }
-    .lightbox-inner { width: 100%; max-width: 1400px; background: var(--blueprint); border-radius: 14px; padding: 24px; }
-    .lightbox-inner svg { width: 100%; height: auto; max-height: 86vh; display: block; }
-
-    .academy .md { max-width: 760px; margin: 0 auto; font-size: 19px; }
-    .academy .md h3 { display: flex; align-items: baseline; gap: 12px; }
-    .academy .md h3::before {
-      content: counter(lesson, decimal-leading-zero);
-      counter-increment: lesson;
-      font-family: var(--f-mono); font-size: 13px; font-weight: 600; color: var(--accent-deep);
-      border: 1px solid var(--accent); padding: 2px 6px; border-radius: 4px;
-      transform: translateY(-4px);
-    }
-    .academy .md { counter-reset: lesson; }
-
-    .sources {
-      margin-top: 30px; padding: 18px 22px;
-      border: 1px dashed var(--rule-soft); border-radius: 10px;
-      font-family: var(--f-ui); font-size: 13px;
-      break-inside: avoid; column-span: all;
-    }
-    .sources h4 { margin: 0 0 10px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-3); }
-    .sources ol { margin: 0; padding-left: 18px; columns: 2; column-gap: 30px; }
-    .sources li { margin: 4px 0; break-inside: avoid; color: var(--ink-3); }
-    .sources a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--rule-soft); }
-    .sources a:hover { color: var(--petrol); border-color: var(--petrol); }
-
-    .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 60px; padding-top: 26px; border-top: 3px double var(--rule); }
-    .pager button {
-      text-align: left; background: transparent; border: 1px solid var(--rule-soft);
-      padding: 18px 20px; border-radius: 12px; cursor: pointer; color: inherit;
-      transition: all .25s var(--ease);
-    }
-    .pager button:hover:not(:disabled) { border-color: var(--rule); transform: translateY(-2px); box-shadow: var(--shadow); background: var(--paper-2); }
-    .pager button:disabled { opacity: .35; cursor: default; }
-    .pager .next { text-align: right; }
-    .pager small { display: block; font-family: var(--f-ui); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
-    .pager span { font-family: var(--f-display); font-weight: 600; font-size: 18px; line-height: 1.3; }
-
-    .colophon { margin-top: 56px; text-align: center; font-family: var(--f-ui); font-size: 12px; color: var(--ink-3); letter-spacing: .04em; }
-    .colophon .orn { font-family: var(--f-display); color: var(--accent-deep); font-size: 18px; letter-spacing: .5em; display: block; margin-bottom: 8px; }
-
-    .empty { text-align: center; padding: 70px 20px 40px; }
-    .empty .press {
-      width: 120px; height: 120px; margin: 0 auto 24px; display: grid; place-items: center;
-      border: 2px solid var(--rule); border-radius: 50%;
-      box-shadow: 6px 6px 0 var(--accent);
-      animation: float 4s ease-in-out infinite;
-    }
-    .empty .press svg { width: 60px; height: 60px; }
-    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-    .empty h2 { font-family: var(--f-display); font-size: 42px; margin: 0 0 12px; font-weight: 800; }
-    .empty p { color: var(--ink-2); max-width: 560px; margin: 0 auto 26px; }
-    .terminal {
-      display: inline-block; text-align: left;
-      background: var(--blueprint); color: #e8e1d3;
-      font-family: var(--f-mono); font-size: 14px;
-      padding: 18px 24px; border-radius: 12px;
-      box-shadow: var(--shadow);
-      border-left: 4px solid var(--accent);
-    }
-    .terminal .p { color: var(--accent); user-select: none; }
-    .terminal .c { color: #6f7f99; }
-
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-    .reveal { animation: rise .7s var(--ease) both; }
-    .reveal.d1 { animation-delay: .06s; } .reveal.d2 { animation-delay: .14s; }
-    .reveal.d3 { animation-delay: .22s; } .reveal.d4 { animation-delay: .3s; }
-
-    .loading { padding: 120px 0; text-align: center; font-family: var(--f-ui); color: var(--ink-3); letter-spacing: .2em; text-transform: uppercase; font-size: 12px; }
-    .loading::before {
-      content: ""; display: block; width: 44px; height: 44px; margin: 0 auto 16px;
-      border: 3px solid var(--paper-3); border-top-color: var(--accent); border-radius: 50%;
-      animation: spin 1s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .backdrop { display: none; }
-
-    @media (max-width: 1280px) {
-      .page { padding: 24px 40px 70px; }
-      .hero { grid-template-columns: 1fr; gap: 30px; }
-      .curriculum { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: center; }
-      .curriculum h3 { grid-column: 1 / -1; margin-bottom: 0; }
-      .gauge { margin: 0; }
-    }
-    @media (max-width: 1100px) { .intel .md { column-count: 1; } }
-    @media (max-width: 960px) {
-      :root { --sidebar-w: 320px; }
-      .sidebar { transform: translateX(calc(-100% - 8px)); }
-      body.menu-open .sidebar { transform: none; box-shadow: 30px 0 60px rgba(0,0,0,.4); }
-      .backdrop { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 40; opacity: 0; pointer-events: none; transition: opacity .3s; }
-      body.menu-open .backdrop { opacity: 1; pointer-events: auto; }
-      .main { margin-left: 0; }
-      .mobile-bar {
-        display: flex; justify-content: space-between; align-items: center;
-        position: sticky; top: 0; z-index: 30;
-        padding: 12px 20px;
-        background: color-mix(in srgb, var(--paper) 88%, transparent);
-        backdrop-filter: blur(10px);
-        border-bottom: 1px solid var(--rule-soft);
-        font-family: var(--f-display); font-weight: 800; font-size: 20px;
-      }
-      .mobile-bar button { background: none; border: 1px solid var(--rule-soft); border-radius: 10px; padding: 8px 10px; color: var(--ink); cursor: pointer; display: inline-flex; }
-      .mobile-bar svg { width: 20px; height: 20px; }
-    }
-    @media (max-width: 640px) {
-      body { font-size: 17px; }
-      .page { padding: 18px 18px 60px; }
-      .mh-top { font-size: 9.5px; letter-spacing: .12em; }
-      .mh-top .hide-sm { display: none; }
-      .edition-bar { font-size: 11px; justify-content: center; }
-      .curriculum { grid-template-columns: 1fr; text-align: center; box-shadow: 4px 4px 0 var(--rule); }
-      .gauge { margin: 0 auto; }
-      .deck { font-size: 19px; }
-      .sources ol { columns: 1; }
-      .pager { grid-template-columns: 1fr; }
-      .figure-canvas { padding: 10px; }
-      .welding-box { padding: 20px 18px; }
-    }
-
-    @media print {
-      .sidebar, .mobile-bar, .pager, #reading-progress, .backdrop { display: none !important; }
-      .main { margin: 0; }
-      body::before { display: none; }
-      .figure { box-shadow: none; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-    }
+    /* SVG Şema Kutusu */
+    .svg-box svg { width: 100%; height: auto; max-height: 540px; display: block; border-radius: 0.75rem; }
   </style>
 </head>
-<body>
-  <div id="reading-progress" aria-hidden="true"></div>
+<body class="themed-page theme-light min-h-screen flex flex-col">
 
-  <div class="layout">
-    <aside class="sidebar" id="sidebar" aria-label="Sayı arşivi">
-      <div class="sb-head">
-        <a class="sb-brand" href="#" id="brand-link">
-          <div class="seal">MA</div>
-          <div>
-            <div class="sb-brand-name">Makine Ajansı</div>
-            <div class="sb-brand-sub">Sayı Arşivi</div>
-          </div>
-        </a>
-        <div class="sb-stats">
-          <div class="sb-stat"><b id="stat-total">0</b><span>Sayı</span></div>
-          <div class="sb-stat"><b id="stat-round">1</b><span>Tur</span></div>
-          <div class="sb-stat"><b id="stat-topics">0</b><span>Konu</span></div>
+  <!-- Üst Okuma İlerleme Çubuğu -->
+  <div class="fixed top-0 left-0 right-0 h-1 z-50 bg-slate-200/40">
+    <div id="reading-progress-bar" class="h-full bg-amber-500 transition-all duration-150" style="width: 0%"></div>
+  </div>
+
+  <!-- Üst Navigasyon Çubuğu -->
+  <header class="sticky top-0 z-40 border-b backdrop-blur-md bg-slate-900/95 text-white border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#dergi" id="brand-home" class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center shrink-0 font-extrabold text-sm shadow-sm">
+          MA
         </div>
-      </div>
+        <div class="min-w-0">
+          <div class="font-bold text-sm sm:text-base tracking-tight truncate">Makine Ajansı</div>
+          <div class="text-[11px] text-slate-400 hidden sm:block truncate">Günlük Saha Dergisi &amp; Mühendislik Akademisi</div>
+        </div>
+      </a>
 
-      <div class="sb-tools">
-        <label class="search" for="archive-search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="archive-search" type="search" placeholder="Arşivde ara: kova, Hardox, hidrolik…" autocomplete="off" />
-        </label>
-        <div class="chips" id="round-filters" role="group" aria-label="Tur filtresi"></div>
-      </div>
+      <!-- Ana Sekmeler (Masaüstü) -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-800/90 p-1 rounded-xl border border-slate-700/70" aria-label="Ana Menü">
+        <button data-tab="magazine" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-2">
+          <i data-lucide="newspaper" class="w-4 h-4"></i>
+          <span>Günlük Dergi</span>
+        </button>
+        <button data-tab="welding" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-2">
+          <i data-lucide="flame" class="w-4 h-4"></i>
+          <span>Kaynak Tekniği (10)</span>
+        </button>
+        <button data-tab="lubrication" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-2">
+          <i data-lucide="droplets" class="w-4 h-4"></i>
+          <span>Yağlama &amp; Yakıt (10)</span>
+        </button>
+      </nav>
 
-      <nav class="sb-list" id="issue-list" aria-label="Sayılar"></nav>
-
-      <div class="sb-foot">
-        <span>Her gün yeni sayı</span>
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Tema değiştir">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-          <span id="theme-label">Gece</span>
+      <!-- İlerleme Rozeti & Tema Değiştirici -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-medium text-slate-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="global-progress-text">0/20 Eğitim</span>
+        </div>
+        <button id="theme-cycle-btn" title="Okuma Temasını Değiştir (Aydınlık / Sepya / Gece)" class="px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition flex items-center gap-1.5 text-xs font-medium">
+          <i data-lucide="sun" class="w-4 h-4 text-amber-400"></i>
+          <span id="theme-name-label" class="hidden lg:inline">Aydınlık</span>
         </button>
       </div>
-    </aside>
-    <div class="backdrop" id="backdrop"></div>
+    </div>
 
-    <main class="main" id="main">
-      <div class="mobile-bar">
-        <button id="menu-toggle" type="button" aria-label="Arşivi aç">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-        </button>
-        <span>Makine Ajansı</span>
-        <button id="theme-toggle-mobile" type="button" aria-label="Tema değiştir">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        </button>
-      </div>
+    <!-- Mobil Alt Sekme Çubuğu -->
+    <div class="md:hidden border-t border-slate-800 px-2 py-1.5 flex items-center justify-around gap-1 bg-slate-900">
+      <button data-tab="magazine" class="nav-tab-mobile flex-1 py-1.5 px-2 rounded-lg text-xs font-medium flex items-center justify-center gap-1.5">
+        <i data-lucide="newspaper" class="w-3.5 h-3.5"></i>
+        <span>Dergi</span>
+      </button>
+      <button data-tab="welding" class="nav-tab-mobile flex-1 py-1.5 px-2 rounded-lg text-xs font-medium flex items-center justify-center gap-1.5">
+        <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+        <span>Kaynak (10)</span>
+      </button>
+      <button data-tab="lubrication" class="nav-tab-mobile flex-1 py-1.5 px-2 rounded-lg text-xs font-medium flex items-center justify-center gap-1.5">
+        <i data-lucide="droplets" class="w-3.5 h-3.5"></i>
+        <span>Yağlama (10)</span>
+      </button>
+    </div>
+  </header>
 
-      <div class="page">
-        <header class="masthead reveal">
-          <div class="mh-top">
-            <span>Günlük Teknik Bülten</span>
-            <span class="hide-sm">Saha · Atölye · Kaynak</span>
-            <span id="mh-date">—</span>
-          </div>
-          <h1 class="mh-name">Makine <span class="amp">Ajansı</span></h1>
-          <p class="mh-sub">Ağır İş Makineleri, Kaynak &amp; Saha Mühendisliği Günlük Bülteni</p>
-          <hr class="rule-double" />
-          <div class="edition-bar" id="edition-bar">
-            <span><i class="dot"></i> Yükleniyor</span>
-          </div>
-        </header>
+  <!-- Ana İçerik Alanı -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <div id="app-root">
+      <div class="py-24 text-center themed-muted text-sm">İçerikler yükleniyor...</div>
+    </div>
+  </main>
 
-        <div id="content"><div class="loading">Matbaa hazırlanıyor</div></div>
-      </div>
-    </main>
+  <!-- Alt Bilgi -->
+  <footer class="border-t border-slate-200/60 dark:border-slate-800 py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs themed-muted">
+      <div><strong>Makine Ajansı</strong> · Ağır İş Makineleri, Kaynak &amp; Saha Mühendisliği Platformu</div>
+      <div>Her sabah 05:00'te otomatik yeni sayı · <a href="https://github.com/msaidkirac/makine-ajansi" target="_blank" class="underline hover:text-amber-600">GitHub Deposu</a></div>
+    </div>
+  </footer>
+
+  <!-- Şema Büyütme Penceresi (Lightbox) -->
+  <div id="svg-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4 cursor-zoom-out">
+    <div id="svg-modal-inner" class="max-w-5xl w-full bg-slate-900 p-4 rounded-2xl border border-slate-700 shadow-2xl"></div>
   </div>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-label="Şema büyük görünüm">
-    <div class="lightbox-inner" id="lightbox-inner"></div>
-  </div>
+<script>
+// ============================================================================
+// 1) ŞANTİYE KAYNAK TEKNİĞİ — 10 BÖLÜMLÜK SAHA EĞİTİM MODÜLÜ
+// ============================================================================
+const WELDING_COURSE = [
+  {
+    id: 'w-1',
+    no: 1,
+    title: 'Aşınma Plakaları (Hardox 450/500 & Quard) ve Kova Bıçağı Değişimi',
+    duration: '8 Dk Okuma',
+    level: 'Saha & Atölye',
+    summary: 'Ekskavatör ve yükleyici kovalarında aşınma plakası ile kesici bıçak (cutting edge) kaynağında martenzitik yapıyı yumuşatmadan yüksek mukavemetli birleştirme kuralları.',
+    content: `
+### 1. Malzeme Karakteristiği ve Isı Girdisi Sınırı
+Hardox 450/500 ve Quard serisi aşınma plakaları, su verilmiş ve temperlenmiş (QT) martenzitik çeliklerdir. Yüksek sertliklerini (450–500 HBW) üretim sırasındaki ısıl işleme borçludurlar. Kaynak sırasında **200°C – 250°C** üzeri aşırı ısı girdisi (heat input), ısı tesiri altındaki bölgede (ITAB / HAZ) sertlik kaybına ve bıçağın ilk kaya kazısında yırtılmasına yol açar.
 
-  <script>
-  (() => {
-    "use strict";
+### 2. Ön Isıtma ve Sarf Malzemesi Seçimi
+* **Ön Isıtma (Preheating):** 20 mm kalınlığa kadar Hardox 450 plakada oda sıcaklığı (15–20°C) yeterlidir; ancak şantiye ortamı **5°C'nin altındaysa** veya plaka kalınlığı 25 mm'yi geçiyorsa nemi almak ve hidrojen çatlağını önlemek için **100°C – 150°C** ön ısıtma uygulanmalıdır.
+* **Dolgu Malzemesi:** Aşınma plakasının kendisi kadar sert bir tel/elektrot seçilmez; darbe emici sünek bir dikiş gerekir. Örtülü elektrotta **AWS E7018** (bazik), özlü telde **E71T-1** veya masif telde **ER70S-6** kullanılır.
 
-    const TR_MONTHS = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
-    const TR_MONTHS_SHORT = ["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
-    const TOTAL_TOPICS = 10;
-    const DAYS_PER_ROUND = 100;
+### 3. Sahada Uygulama Adımları
+1. Eski bıçak oksijen/plazma ile kesildikten sonra kova ağzındaki çapak ve oksit tabakası taşlanarak parlak metal ortaya çıkarılır.
+2. Kova bıçağı ile ana sac arasında **2–3 mm kök aralığı** bırakılır ve her 250 mm'de bir 40 mm uzunluğunda güçlü puntalar atılır.
+3. Çarpılmayı önlemek için **geri adım (back-step)** yöntemiyle merkezden dışa doğru kaynak yapılır. Pasolar arası sıcaklık **225°C'yi** kesinlikle geçmemelidir.
+    `,
+    checklist: [
+      'Kova bıçağı oturma yüzeyi yağ, pas ve curuftan tamamen taşlandı mı?',
+      'Ortam sıcaklığı 5°C altında ise 120°C ön ısıtma yapıldı mı?',
+      'Kurutulmuş düşük hidrojenli E7018 elektrot veya uygun gaz korumalı tel hazırlandı mı?',
+      'Pasolar arası sıcaklık 225°C altında tutuldu mu?'
+    ]
+  },
+  {
+    id: 'w-2',
+    no: 2,
+    title: 'Kova Adaptörü ve Tırnak Yuvası Kaynak Prosedürü',
+    duration: '7 Dk Okuma',
+    level: 'Ağır Bakım',
+    summary: 'Yüksek koparma kuvvetine ve darbeli yüklere maruz kalan ekskavatör/loader tırnak adaptörlerinin çok pasolu kaynak tekniği.',
+    content: `
+### 1. Gerçek Saha Problemi: Adaptör Kök Çatlakları
+Kaya ve sert zemin hafriyatında çalışan 30–50 tonluk ekskavatörlerde en sık karşılaşılan atölye arızası, adaptör ayaklarının arka kısmından başlayan yorulma çatlaklarıdır. Bunun temel nedeni yetersiz kök nüfuziyeti ve keskin köşelerde bırakılan yanma oluklarıdır (undercut).
 
-    const state = { issues: [], currentId: null, query: "", round: "all" };
-    const $ = (s) => document.querySelector(s);
+### 2. Kaynak Ağzı ve Paso Sıralaması
+* Adaptör ayaklarının bıçak üzerine tam öpüşmesi sağlanır; gerekirse bıçak kenarına **35°–45°** pah açılır.
+* **1. Paso (Kök):** 3.25 mm çapında **E7018** bazik elektrotla (110–130 A) derin nüfuziyetli kök dikişi çekilir.
+* **2. ve 3. Pasolar (Dolgu):** 4.00 mm **E7018** (150–175 A) veya 1.2 mm **E71T-1** özlü tel ile çok pasolu dolgu yapılır.
+* **Bitiş Kuralı:** Kaynak dikişi adaptörün arka ucunda aniden kesilmemeli, gerilme yığılmasını önlemek için uç kısımlar **sararak (boxing / wrap-around)** döndürülmelidir.
 
-    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-    const pad = (n, w = 3) => String(n).padStart(w, "0");
-    const norm = (s) => String(s ?? "").toLocaleLowerCase("tr");
+### 3. Soğutma Disiplini
+Kaynak bittikten sonra üzerine kesinlikle su dökülmez veya basınçlı hava tutulmaz. Mümkünse taşyünü battaniye ile örtülerek yavaş soğumaya bırakılır.
+    `,
+    checklist: [
+      'Adaptör ayakları bıçak üzerine boşluksuz oturtuldu mu?',
+      'Arka uç dönüşlerinde (wrap-around) krater çukuru bırakılmadan dolgu tamamlandı mı?',
+      'Kaynak sonrası hızlı soğutmadan kaçınıldı mı?'
+    ]
+  },
+  {
+    id: 'w-3',
+    no: 3,
+    title: 'İş Makinesi Bom, Arm ve Ana Şase Yorulma Çatlağı Onarımı',
+    duration: '9 Dk Okuma',
+    level: 'Kritik Yapısal',
+    summary: 'Yükleyici ve ekskavatör bom/şaselerinde oluşan çatlakların ilerlemesini durdurma, V-oluk açma ve takviye (fish-plate) kaynatma standartları.',
+    content: `
+### 1. Çatlağı Durdurma (Stop-Hole Tekniği)
+Ana şase veya bom üzerindeki bir çatlağın üzerine doğrudan kaynak çekmek çatlağın 1 hafta içinde iki kat uzamasına neden olur.
+* İlk adım olarak çatlağın her iki ucu penetrant sprey veya taşlama ile tespit edilir.
+* Çatlağın tam bittiği noktaya **8 mm – 10 mm çapında durdurma deliği (stop-hole)** delinir. Bu delik, keskin çatlak ucundaki gerilme yığılmasını dairesel kesite dönüştürerek ilerlemeyi durdurur.
 
-    function parseDate(iso) {
-      const [y, m, d] = String(iso || "").split("-").map(Number);
-      return y ? new Date(y, (m || 1) - 1, d || 1) : null;
+### 2. Oluk Açma ve Kaynak Dolgusu
+* Çatlak hattı boyunca karbon elektrotla oluk açma (gouging) veya taşlama ile sac kalınlığının **%80'ine** inen **60° V-oluk** açılır.
+* Düşük hidrojenli **E7018** veya yüksek mukavemetli şaselerde (S690QL) **E9018-G / E11018-G** elektrot ile paso paso doldurulur. Her paso sonrası curuf tel fırça ve çekiçle kusursuz temizlenir.
+
+### 3. Takviye Levhası (Fish-Plate) Kuralı
+Takviye sacı kesinlikle **dikdörtgen (90° keskin köşeli)** kesilmez; uçları **baklava (elmas) veya radyüslü** kesilerek ana şasedeki kuvvet çizgilerini kesmesi engellenir. Takviye levhasının sadece çevresine değil, ortasına açılan **tıpa (plug/slot)** deliklerinden de ana şaseye kaynatılması gerekir.
+    `,
+    checklist: [
+      'Çatlağın iki ucuna 8-10 mm durdurma deliği (stop-hole) açıldı mı?',
+      'Çatlak hattı boyunca tam nüfuziyet için V-oluk açıldı mı?',
+      'Takviye levhası keskin köşesiz (elmas/radyüslü) hazırlandı mı?'
+    ]
+  },
+  {
+    id: 'w-4',
+    no: 4,
+    title: 'Arazöz Tankı ve Sürekli Sızdıran Su Tesisatı Onarımı',
+    duration: '7 Dk Okuma',
+    level: 'Saha Bakım',
+    summary: 'İnce cidarlı sac tanklarda ve şantiye titreşimiyle çatlayan arazöz boru bağlantılarında sızdırmazlık kaynağı ve korozyon koruması.',
+    content: `
+### 1. Arazözlerde Neden Sürekli Sızıntı Olur?
+Şantiye yollarındaki burulma ve dalga kıran (baffle) saclarının kopması, 3–4 mm kalınlığındaki arazöz tank saclarında lokal gerilme yaratır. Ayrıca ıslak/nemli yüzeyde yapılan acele kaynaklarda oluşan gözenekler (porozite) kısa sürede tekrar su kaçırır.
+
+### 2. Güvenlik ve Kurutma Hazırlığı
+* Tank içindeki su tamamen boşaltılır; kaynak yapılacak bölge şaloma (pürmüz) ile ısıtılarak kılcal çatlak içindeki su buharlaştırılır.
+* Paslanmış ve incelmiş bölgeye doğrudan dolgu yapmak yerine, sağlam sac sınırına kadar **köşeleri yuvarlatılmış (radyüslü) yama sacı** hazırlanır.
+
+### 3. Sızdırmazlık Kaynak Tekniği
+* İnce saclarda (3–4 mm) delinmeyi önlemek ve sızdırmazlık sağlamak için **2.5 mm veya 3.25 mm rutil-bazik (E6013 / E7016)** elektrot veya **0.8–1.0 mm gazaltı (MAG)** teli kullanılır.
+* Boru ve flanş bağlantılarında dikişler iki yarım ay şeklinde değil, bindirmeli ve krater dolgulu tamamlanır. Kaynak sonrası iç ve dış yüzeye epoksi astar/zift kaplama uygulanır.
+    `,
+    checklist: [
+      'Kaynak bölgesi şaloma ile ısıtılarak kılcal nem tamamen kurutuldu mu?',
+      'Yama sacının köşeleri gerilme birikmemesi için yuvarlatıldı mı?',
+      'Kaynak sonrası sabun köpüğü veya su dolumu ile sızdırmazlık testi yapıldı mı?'
+    ]
+  },
+  {
+    id: 'w-5',
+    no: 5,
+    title: 'Sert Dolgu (Hardfacing) Uygulamaları ve Tampon Paso',
+    duration: '8 Dk Okuma',
+    level: 'Aşınma Kontrol',
+    summary: 'Dozer bıçakları, riper uçları ve yükleyici kova yanaklarının ömrünü 2-3 katına çıkaran krom karbürlü sert dolgu desenleri.',
+    content: `
+### 1. Tampon (Buffer) Paso Neden Şarttır?
+Sert dolgu elektrotları (55–62 HRC) çok yüksek karbon ve krom içerir. Doğrudan ana metale atıldıklarında soğuma sırasında kılcal çatlaklar oluşur ve sert tabaka pul pul dökülür. Bunu önlemek için alta **1 paso östenitik paslanmaz (307 / 309L) veya E7018** tampon tabaka atılır.
+
+### 2. Doğru Desen Seçimi (Zemine Göre)
+* **Kumlu ve İnce Aşındırıcı Zemin:** Akış yönüne **dik (enine) çizgiler** veya **baklava (waffle) deseni** atılır. Çizgiler arasına sıkışan toprak, doğal bir aşınma yastığı görevi görür.
+* **İri Kayalık ve Darbeli Zemin:** Akış yönüne **paralel şeritler** atılır ki kayalar dikişlere takılıp koparmasın.
+* **Kalınlık Sınırı:** Sert dolgu en fazla **2 paso (toplam 6–8 mm)** uygulanır; daha kalın atılırsa çatlayıp dökülür.
+    `,
+    checklist: [
+      'Eski sert dolgu kalıntıları temizlenip tampon paso atıldı mı?',
+      'Çalışma zeminine uygun desen (enine/paralel/baklava) seçildi mi?',
+      'Toplam sert dolgu kalınlığı 2 pasoyu geçmeyecek şekilde sınırlandı mı?'
+    ]
+  },
+  {
+    id: 'w-6',
+    no: 6,
+    title: 'Şantiyede Kaynak Sarf Malzemelerinin Saklanması ve Elektrot Kurutma',
+    duration: '7 Dk Okuma',
+    level: 'Kalite & Depo',
+    summary: 'Ambarda açıkta kalan bazik elektrotların yarattığı hidrojen çatlakları, fırınlama sıcaklıkları ve mobil termos disiplini.',
+    content: `
+### 1. Nem = Soğuk Çatlak (Hidrojen Gevrekleşmesi)
+Bazik elektrotların (E7018, E8018, E9018) örtüsü havadaki nemi sünger gibi çeker. Nemli elektrotla yapılan kaynakta su buharı ark sıcaklığında hidrojen atomlarına ayrışır; bu atomlar çelik kafesine girerek kaynak tamamlandıktan **24–48 saat sonra** ani çatlaklara yol açar.
+
+### 2. Depolama ve Kurutma Standartları
+* **Ambar Şartları:** Elektrot kutuları beton zemine doğrudan konmaz; ahşap palet üzerinde, duvarlardan en az 30 cm uzakta ve bağıl nemi **%60'ın altındaki** kuru odada saklanır.
+* **Yeniden Kurutma (Fırınlama):** Paketi açılmış veya nem şüphesi olan bazik elektrotlar **300°C – 350°C** sıcaklıktaki kurutma fırınında **2 saat** bekletilir. (Rutil E6013 ve selülozik E6010 elektrotlar yüksek sıcaklıkta kurutulmaz, örtüleri yanar!)
+* **Mobil Termos (Quiver):** Fırından çıkan elektrotlar sahaya **70°C – 100°C** sıcaklıktaki taşınabilir elektrot termosları içinde götürülür ve termostan tek tek alınarak yakılır.
+    `,
+    checklist: [
+      'Bazik elektrotlar ambar zemininden yüksekte, palet üzerinde mi?',
+      'Açık paket E7018 elektrotlar 300-350°C fırında 2 saat kurutuldu mu?',
+      'Mobil kaynak aracında taşınabilir elektrot termosu aktif kullanılıyor mu?'
+    ]
+  },
+  {
+    id: 'w-7',
+    no: 7,
+    title: 'Açık Saha Koşullarında SMAW ve Özlü Tel (FCAW) Parametreleri',
+    duration: '7 Dk Okuma',
+    level: 'Saha Uygulama',
+    summary: 'Rüzgarlı altyapı şantiyelerinde gaz korumasının bozulmasını önleme, kendinden korumalı özlü tel kullanımı ve akım-kutuplama ayarları.',
+    content: `
+### 1. Şantiye Rüzgarı ve Gaz Koruması
+* Standart gazaltı (MAG) kaynağında rüzgar hızı **5 km/saat** üzerine çıktığında koruyucu gaz (CO2 / Karışım gaz) dağılır ve dikiş sünger gibi gözenekli olur.
+* Açık şantiye ortamında ya rüzgar perdesi (çadır/paravan) kurulmalı ya da gaz tüpü gerektirmeyen **kendinden korumalı özlü tel (FCAW-S, örn. E71T-8 / E71T-11)** veya örtülü elektrot (**SMAW**) tercih edilmelidir.
+
+### 2. Kutuplama (Polarite) Kuralları
+* **Bazik Elektrot (E7018):** Daima **DC+ (DCEP - Elektrot Pozitif)** kutupta yakılır. Ark boyu kısa tutulur (elektrot çapı kadar).
+* **Kök Pasolar ve İnce Saclar:** Nüfuziyet kontrolü için DC- (DCEN) veya düşük amperli DC+ kullanılır.
+    `,
+    checklist: [
+      'Rüzgarlı açık alanda paravan kuruldu mu veya rüzgara dayanıklı yöntem seçildi mi?',
+      'Kaynak makinesi kutuplaması (DC+) elektrot kutusundaki değere göre ayarlandı mı?',
+      'Şase pensesi kaynak noktasına en yakın ve temiz metal yüzeye bağlandı mı?'
+    ]
+  },
+  {
+    id: 'w-8',
+    no: 8,
+    title: 'Dökme Çelik ve Yüksek Mukavemetli İnce Taneli Çeliklerin (S690QL) Onarımı',
+    duration: '8 Dk Okuma',
+    level: 'İleri Metalürji',
+    summary: 'Vinç bomları, damper şaseleri ve döküm cer muhafazalarında çatlak onarımı yaparken malzeme cinsini ayırt etme ve düşük ısı girdisi disiplini.',
+    content: `
+### 1. Dökme Demir ile Dökme Çeliği Ayırt Etme (Kıvılcım Testi)
+Şantiyede kırılan bir parçaya taşlama taşı tutulduğunda:
+* **Dökme Çelik:** Uzun, parlak sarı-beyaz çizgiler ve uçlarında çatallı yıldız kıvılcımlar çıkarır. **E7018** ile ön ısıtmalı kaynak yapılabilir.
+* **Gri Dökme Demir:** Kısa, koyu kırmızı-turuncu kıvılcımlar çıkarır. Çelik elektrotla kaynatılırsa anında çatlar; mutlaka **Nikel bazlı (ENi-CI / ENiFe-CI)** soğuk kaynak elektrotu ve çekiçleme (peening) tekniği gerekir.
+
+### 2. S690QL / Weldox İnce Taneli Çelikler
+Mobil vinç bomlarında ve ağır kaya kamyonu şaselerinde kullanılan S690QL çeliklerde aşırı ısı girdisi akma dayanımını **690 MPa'dan 450 MPa'ya** düşürür. Düşük hidrojenli **E9018 / E11018** elektrotla dar dikişler (salınım yapmadan, stringer bead) çekilmelidir.
+    `,
+    checklist: [
+      'Parçanın dökme çelik mi yoksa dökme demir mi olduğu kıvılcım/mıknatıs testiyle doğrulandı mı?',
+      'Yüksek mukavemetli saclarda geniş salınım yerine dar düz dikiş (stringer bead) çekildi mi?'
+    ]
+  },
+  {
+    id: 'w-9',
+    no: 9,
+    title: 'Doğalgaz Deplasesi ve Basınçlı Boru Hattı Kaynakları (API 1104)',
+    duration: '9 Dk Okuma',
+    level: 'Altyapı & Boru',
+    summary: 'YHT ve karayolu altyapı geçişlerinde doğalgaz boru hatlarının deplase kaynakları, kök-sıcak-dolgu paso disiplini ve tahribatsız muayene (NDT).',
+    content: `
+### 1. Boru Ağzı Hazırlığı ve Kök Paso Kritikliği
+Doğalgaz deplase hatlarında (API 5L X52 / X60 / X65 borular) kaynak hatalarının %70'i kök pasoda oluşur.
+* Boru uçlarına **30°–35° V-kaynak ağzı**, **1.6 mm kök yüzeyi (root face)** ve **2.4–3.2 mm kök aralığı** verilir.
+* **Kök Paso:** Yukarıdan aşağı (vertical-down) selülozik **E6010** elektrot ile tam iç nüfuziyet (içeride 1–2 mm düzgün taşma) sağlanarak atılır.
+* **Sıcak Paso (Hot Pass):** Kök paso bittikten sonra **en geç 5 dakika içinde** 7010/8010 elektrotla atılarak kök curufu yüzdürülür ve hidrojen çıkışı hızlandırılır.
+
+### 2. Tahribatsız Muayene (NDT) Kriterleri
+Basınçlı doğalgaz hatlarında her kaynak ekine görsel muayenenin (VT) ardından **%100 Radyografik (RT - Röntgen)** veya **Ultrasonik (UT)** muayene uygulanır. Çatlak ve yetersiz nüfuziyete kesinlikle tolerans yoktur.
+    `,
+    checklist: [
+      'Kaynakçıların geçerli API 1104 / EN ISO 9606-1 sertifikaları ve WPS onaylandı mı?',
+      'Kök paso sonrası sıcak paso (hot pass) 5 dakika içinde uygulandı mı?',
+      'Radyografik (RT) ve ultrasonik (UT) muayene raporları arşivlendi mi?'
+    ]
+  },
+  {
+    id: 'w-10',
+    no: 10,
+    title: 'Enerji Nakil Hattı Direkleri ve Pilon Ayakları Yapısal Kaynakları (EN 1090)',
+    duration: '8 Dk Okuma',
+    level: 'Yapısal Çelik',
+    summary: 'Yüksek gerilim direkleri ve katener/pilon ankraj plakalarında EXC2/EXC3 kalite sınıfı, köşe kaynağı kalınlığı (a-ölçüsü) ve lameller yırtılma kontrolü.',
+    content: `
+### 1. Ankraj Plakaları ve Lameller Yırtılma Riski
+Enerji nakil hattı direklerinin beton temele basan **30–50 mm kalınlığındaki taban plakalarına (base plate)** kaynatılan dikme ve bayrak levhalarında (gusset) en büyük tehlike **lameller yırtılmadır**.
+* Kalın plakalarda kaynak büzülme gerilmeleri sacın kalınlık yönünde (Z-ekseni) katman ayrılmasına yol açar.
+* Önlem olarak Z25/Z35 kalite sac seçilmeli, kalın plakaya **120°C–150°C ön ısıtma** yapılmalı ve köşe kaynakları tek seferde kalın değil, **çok pasolu** doldurulmalıdır.
+
+### 2. Köşe Kaynağı Ölçüsü (a-Kalınlığı) ve Kontrolü
+Projede belirtilen tasarım boğaz kalınlığı (`a` ölçüsü), kaynak kumpası (fillet weld gauge) ile her birleşimde ölçülür. Eksik kalınlık taşıma kapasitesini düşürür; aşırı dışbükey (konveks) dikiş ise ayaklarda çentik etkisi yaratır.
+    `,
+    checklist: [
+      'Kalın taban plakalarında ön ısıtma uygulanıp Z-kalite malzeme kontrol edildi mi?',
+      'Köşe kaynak boğaz kalınlığı (a-ölçüsü) kaynak kumpası ile doğrulandı mı?',
+      'Taşıyıcı birleşimlerde Manyetik Parçacık (MT) veya Penetrant (PT) testi yapıldı mı?'
+    ]
+  }
+];
+
+// ============================================================================
+// 2) FABRİKA & ŞANTİYE YAĞLAMA VE YAKIT SİSTEMLERİ — 10 BÖLÜMLÜK EĞİTİM MODÜLÜ
+// ============================================================================
+const LUBRICATION_COURSE = [
+  {
+    id: 'l-1',
+    no: 1,
+    title: 'Yağlama Bilimi (Triboloji) ve Viskozite Seçimi (SAE / ISO VG)',
+    duration: '7 Dk Okuma',
+    level: 'Temel Mühendislik',
+    summary: '500+ makinelik filolarda motor yağı (SAE 15W-40 / 10W-30) ile hidrolik ve dişli yağlarının (ISO VG 46/68) viskozite indeksi ve film kalınlığı.',
+    content: `
+### 1. Viskozite Nedir ve Neden Hayati Önem Taşır?
+Viskozite, akışkanın akmaya karşı gösterdiği iç dirençtir. Çok ince yağ metal-metale teması (aşınmayı) önleyemez; çok kalın yağ ise soğuk ilk çalıştırmada (cold start) pompalanamaz ve sistemi yağsız bırakır.
+* **Motor Yağları (SAE):** \`15W-40\` kodundaki \`15W\` kış (Winter) pompalanabilirliğini, \`40\` ise 100°C çalışma sıcaklığındaki viskoziteyi gösterir.
+* **Hidrolik ve Endüstriyel Yağlar (ISO VG):** 40°C sıcaklıktaki kinematik viskoziteyi (cSt) ifade eder. Türkiye ikliminde iş makinelerinde standart olarak **ISO VG 46** (çok sıcak bölgelerde VG 68) kullanılır.
+
+### 2. Viskozite İndeksi (VI)
+Sıcaklık değişimlerine karşı viskozitesini koruma yeteneğidir. Yüksek VI değerine sahip sentetik/yarı sentetik yağlar, sabah -5°C'de kolay pompalanırken öğlen 85°C hidrolik sıcaklığında incelip basınç kaybı yaşatmaz.
+    `,
+    checklist: [
+      'Mevsim geçişlerinde üretici kataloğuna uygun SAE ve ISO VG değerleri doğrulandı mı?',
+      'Farklı viskozite veya farklı baz yağ (mineral + sentetik) tipleri birbirine karıştırılmadı mı?'
+    ]
+  },
+  {
+    id: 'l-2',
+    no: 2,
+    title: 'Hidrolik Yağ Temizliği, Filtrasyon ve ISO 4406 Kirlilik Kodları',
+    duration: '8 Dk Okuma',
+    level: 'Hidrolik Sistemler',
+    summary: 'Eksenel pistonlu pompa ve servo valfleri bozan mikron boyutundaki partiküllerin ISO 4406 üçlü koduyla takibi ve filtrasyon disiplini.',
+    content: `
+### 1. Gözle Görülmeyen Düşman: 5–15 Mikron Partiküller
+İnsan gözü ancak **40 mikron** ve üzerindeki tozları görebilir. Oysa modern ekskavatör ve greyderlerin pistonlu pompaları ile oransal valflerindeki çalışma boşlukları **3 ila 10 mikron** arasındadır.
+* **Yeni Varil Yağı Temiz Değildir:** Rafineriden gelen kapalı bir varil yağ bile genellikle **ISO 20/18/15** kirlilik seviyesindedir. Modern hidrolik sistemler ise **ISO 17/15/12** temizlik ister. Bu nedenle yeni yağ tanka basılırken mutlaka **filtreli transfer arabası** kullanılmalıdır.
+
+### 2. Beta Oranı (βx) ve Filtre Seçimi
+Filtre etiketindeki \`β10 = 200\` ifadesi, 10 mikron ve üzerindeki 200 partikülden 199'unun tutulduğunu (%99.5 verim) gösterir. Yan sanayi düşük Beta oranlı filtreler valfleri hızla aşındırır.
+    `,
+    checklist: [
+      'Hidrolik tanka yağ ikmali yapılırken filtreli yağ aktarma pompası kullanıldı mı?',
+      'Tank havalandırma (breather) filtresi tozlu şantiye ortamında düzenli değiştiriliyor mu?'
+    ]
+  },
+  {
+    id: 'l-3',
+    no: 3,
+    title: 'Şantiye Gresleme Mühendisliği: Lityum Kompleks, Molibden ve Kalsiyum Sülfonat',
+    duration: '8 Dk Okuma',
+    level: 'Saha Bakım',
+    summary: 'Kova pimleri, kule dönüş dişlileri ve merkezi yağlama sistemlerinde doğru kalınlaştırıcı ve NLGI numarası seçimi.',
+    content: `
+### 1. Doğru Yere Doğru Gres
+* **Kova Pimleri ve Burçlar (Yüksek Darbe):** İçinde **%3–5 Molibden Disülfür (MoS2)** veya grafit bulunan **Lityum Kompleks NLGI 2** gres kullanılmalıdır. MoS2, gres sıkılsa bile metal yüzeyde kuru film tabakası bırakarak pim sarmasını önler.
+* **Arazöz ve Sulu Ortamlar:** Su ile temas eden şase ve pompa yataklarında suya dayanıklı **Kalsiyum Sülfonat Kompleks** gres tercih edilir.
+* **Merkezi Yağlama Sistemleri:** İnce hatlarda tıkanma yapmaması için akışkan **NLGI 0 veya NLGI 00** yarı akışkan gres kullanılır.
+
+### 2. Aşırı Gresleme Zararı
+Rulmanlara aşırı gres basmak keçeleri patlatır ve sürtünmeden dolayı yatak sıcaklığını 20–30°C artırır. Kova pimlerinde ise eski kirli gres dışarı çıkana kadar basılır.
+    `,
+    checklist: [
+      'Kova pimlerinde MoS2 katkılı gres kullanıldığı doğrulandı mı?',
+      'Gresörlük uçları gres tabancası takılmadan önce bezle temizlendi mi?'
+    ]
+  },
+  {
+    id: 'l-4',
+    no: 4,
+    title: 'Dizel Yakıt Filtrasyonu, Su Ayırıcılar ve Enjektör Koruması',
+    duration: '8 Dk Okuma',
+    level: 'Yakıt Sistemleri',
+    summary: '2000+ bar basınçla çalışan Common Rail enjektörleri su ve parafinlenmeden koruma, günlük su tahliyesi ve saha tanker bakımı.',
+    content: `
+### 1. Common Rail Enjektörlerde Su Neden Felakettir?
+Yeni nesil Stage V / Tier 4 motorlarda yakıt enjeksiyon basıncı **2000–2500 bar** seviyesindedir. Yakıt içindeki en ufak serbest su damlacığı yüksek basınç ve sıcaklıkta buharlaşarak enjektör memesinde **kavitasyon patlaması** yaratır ve yağlama filmini yırtar.
+
+### 2. Günlük Operatör ve Tanker Disiplini
+* Her sabah motor çalıştırılmadan önce **birincil yakıt su ayırıcı (water separator)** alt tapası gevşetilerek biriken su boşaltılır.
+* Şantiye akaryakıt tankerlerinin dip vanasından haftada bir su/tortu tahliyesi yapılır ve tanker dolum tabancasında **10 mikron su tutucu (absorbent) filtre** bulundurulur.
+* Kış aylarında yakıt deposu mesai bitiminde tam doldurularak gece oluşan yoğuşma (terleme) suyu engellenir.
+    `,
+    checklist: [
+      'Operatörler sabah marş öncesi yakıt su ayırıcı kabını kontrol ediyor mu?',
+      'Saha akaryakıt ikmal tankerinin dolum filtresi ve su tahliyesi güncel mi?'
+    ]
+  },
+  {
+    id: 'l-5',
+    no: 5,
+    title: 'AdBlue (DEF) Kimyası, Saklama Koşulları ve SCR Arıza Önleme',
+    duration: '7 Dk Okuma',
+    level: 'Emisyon & Kimya',
+    summary: '%32.5 üre ve %67.5 deiyonize su çözeltisinin sıcaklığa bağlı raf ömrü, kristalleşme sorunları ve kontaminasyon kuralları.',
+    content: `
+### 1. AdBlue Nedir ve Neden Çok Hassastır?
+AdBlue, **%32.5 yüksek saflıkta üre** ve **%67.5 deiyonize sudan** oluşur. İçine karışacak 1 damla mazot, motor yağı veya çeşme suyu tüm SCR katalizörünü ve dozaj pompasını kullanılamaz hale getirir.
+
+### 2. Saklama Sıcaklığı ve Donma Noktası
+* AdBlue **-11°C** sıcaklıkta donar (donduğunda hacmi %7 genişler, bidonlar ağzına kadar doldurulmamalıdır; çözüldüğünde bozulmadan tekrar kullanılabilir).
+* **30°C üzerindeki** güneş altında bekleyen IBC tanklarda hızla amonyağa dönüşerek raf ömrünü (normalde 12 ay) 2–3 aya düşürür. Mutlaka gölgede saklanmalıdır.
+* **Malzeme Uyumu:** AdBlue bakır, pirinç, alüminyum ve karbon çeliği aşındırır; yalnızca **304/316 paslanmaz çelik** veya **HDPE plastik** ekipmanla aktarılır.
+    `,
+    checklist: [
+      'Şantiyedeki AdBlue IBC tankları doğrudan güneş ışığından korunuyor mu?',
+      'AdBlue dolum hunisi ve pompası yalnızca AdBlue için mi kullanılıyor?'
+    ]
+  },
+  {
+    id: 'l-6',
+    no: 6,
+    title: 'Şanzıman, Aks ve Cer (Final Drive) Dişli Yağları (API GL-4 / GL-5 / TO-4)',
+    duration: '8 Dk Okuma',
+    level: 'Güç Aktarımı',
+    summary: 'Powershift şanzımanlar ile hipoid diferansiyel dişlilerinde doğru EP katkısı seçimi ve cer yağı değişim periyotları.',
+    content: `
+### 1. TO-4 ve GL-5 Yağları Asla Birbirinin Yerine Kullanılmaz!
+* **Caterpillar TO-4 / Allison C-4:** Islak frenli (wet brake) akslar ve Powershift şanzımanlar için sürtünme düzenleyici katkılar içerir. Buraya GL-5 konursa fren balataları sıyırır ve şanzıman kaydırır.
+* **API GL-5:** Yüksek basınçlı (EP - Extreme Pressure) kükürt-fosfor katkılıdır. Ekskavatör ve dozerlerin **cer (final drive)** dişlileri ile kamyon diferansiyellerinde kullanılır.
+
+### 2. Cer (Final Drive) Yağı Kontrolü
+Ekskavatör cer dişlileri çok küçük yağ hacmine (3–8 litre) rağmen en ağır torku taşır. Yağ seviye tapası saat 3 konumunda kontrol edilir ve her **500–1000 saatte** değiştirilir. Tapadaki mıknatısta metal talaşı birikimi rulman arızasının ilk habercisidir.
+    `,
+    checklist: [
+      'Islak frenli akslar ve powershift şanzımanlarda TO-4 spesifikasyonu korundu mu?',
+      'Cer yağı değişiminde manyetik tapa üzerindeki metal birikimi kontrol edildi mi?'
+    ]
+  },
+  {
+    id: 'l-7',
+    no: 7,
+    title: 'Motor Soğutma Suyu (Antifriz), Kavitasyon ve Silindir Gömleği Koruması',
+    duration: '7 Dk Okuma',
+    level: 'Termal Yönetim',
+    summary: 'Ağır hizmet dizel motorlarda silindir gömleklerini delen kavitasyon erozyonu, OAT/HOAT antifriz seçimi ve saf su oranı.',
+    content: `
+### 1. Silindir Gömleği Kavitasyonu Nedir?
+Dizel motorlarda yanma darbesiyle silindir gömleği saniyede binlerce kez titreşir. Soğutma sıvısında koruyucu katık (nitrit/molibdat veya organik asit OAT) eksikse, gömlek dış yüzeyinde oluşan vakum kabarcıkları patlayarak çelik gömleği iğne ucu gibi deler ve motor yağına su karışır.
+
+### 2. Karışım Oranı ve Su Kalitesi
+* İdeal karışım **%50 Antifriz + %50 Yumuşatılmış/Deiyonize Su** şeklindedir (donma koruması -37°C, kaynama noktası 108°C).
+* Şantiyede kuyu veya kireçli şebeke suyu kullanmak radyatör peteklerini tıkar ve hararet yaptırır.
+    `,
+    checklist: [
+      'Soğutma sıvısı refraktometre ile ölçülerek -35°C / -40°C aralığında tutuldu mu?',
+      'Saf/deiyonize su ile %50 karışım kuralına uyuldu mu?'
+    ]
+  },
+  {
+    id: 'l-8',
+    no: 8,
+    title: 'Yağ Analizi (SOS) Raporlarını Okuma ve Kestirimci Bakım',
+    duration: '9 Dk Okuma',
+    level: 'Veri & Diagnostik',
+    summary: 'Periyodik bakımda alınan yağ numunesindeki Demir, Bakır, Silisyum ve Sodyum değerlerinden arızayı kırılmadan önce yakalama.',
+    content: `
+### 1. Aşınma Elementleri Bize Ne Söyler?
+Laboratuvar yağ analiz raporunda (ppm cinsinden) yükselen elementler arızanın yerini nokta atışı gösterir:
+* **Silisyum (Si) + Alüminyum (Al) Artışı:** Hava filtresi yırtık veya emiş hortumu kelepçesi gevşek! Dışarıdaki toz motora giriyor.
+* **Demir (Fe) Artışı:** Silindir gömleği, segman, krank mili veya dişli aşınması.
+* **Bakır (Cu) ve Kurşun (Pb) Artışı:** Ana yatak, kol yatağı veya hidrolik pompa bronz burç aşınması.
+* **Sodyum (Na) ve Potasyum (K) Artışı:** Silindir kapak contası veya yağ soğutucusundan **antifriz/su kaçağı** var!
+
+### 2. Doğru Numune Alma Kuralı
+Numune mutlaka motor/hidrolik **çalışma sıcaklığındayken** ve yağ boşaltılmadan önce **numune alma valfinden** alınmalıdır; karter tapasından alınan numune dip tortusu nedeniyle yanıltıcıdır.
+    `,
+    checklist: [
+      '250 ve 500 saatlik bakımlarda sıcak yağ numunesi valften alındı mı?',
+      'Silisyum (toz) yüksek çıkan makinelerin hava filtresi ve emiş hattı kontrol edildi mi?'
+    ]
+  },
+  {
+    id: 'l-9',
+    no: 9,
+    title: 'Şantiye Yağ Ambarı Yönetimi, Varil Depolama ve İkmal Araçları',
+    duration: '7 Dk Okuma',
+    level: 'Lojistik & İSG',
+    summary: 'Açık havada dik duran yağ varillerinin içine nasıl su aldığı (varil nefes alması), renk kodlama ve mobil yağlama kamyonu düzeni.',
+    content: `
+### 1. Kapalı Varil Nasıl Su Alır? (Termal Nefes Alma)
+Güneş altında dik duran 200 litrelik yağ varili gündüz ısınır ve içindeki hava genleşerek tapa dişlerinden dışarı çıkar. Gece hava soğuduğunda varil içinde vakum oluşur ve kapak üzerindeki yağmur/çiy suyunu içeri çeker!
+* **Çözüm:** Açık alandaki variller mutlaka **yatay (tapalar saat 3 ve 9 konumunda)** depolanmalı veya dik duruyorsa üzerine varil şapkası takılmalıdır.
+
+### 2. Renk Kodlama Sistemi (Yanlış Yağ Dolumunu Önleme)
+Ambar varilleri, yağlama kamyonu tabancaları ve makine dolum kapakları aynı renk/sembolle etiketlenir (Örn: Sarı = Hidrolik 46, Kırmızı = Motor 15W-40, Mavi = Şanzıman TO-4).
+    `,
+    checklist: [
+      'Dış sahadaki variller yatay (tapalar 3 ve 9 yönünde) istiflendi mi?',
+      'Mobil yağlama kamyonu tabancaları yağ tipine göre etiketlendi mi?'
+    ]
+  },
+  {
+    id: 'l-10',
+    no: 10,
+    title: 'Fabrika ve Sabit Tesislerde Merkezi Yağlama ve Otomatik Sistemler',
+    duration: '8 Dk Okuma',
+    level: 'Tesis Mühendisliği',
+    summary: 'Konkasör (kırma-eleme), beton santrali ve asfalt plentlerinde progresif ve çift hatlı otomatik gresleme sistemlerinin bakımı.',
+    content: `
+### 1. Kırma-Eleme ve Beton Santrallerinde Otomatik Yağlama
+Toz ve titreşimin en yoğun olduğu konkasör çeneleri, elek rulmanları ve beton mikseri salmastralarında manuel gresleme yetersiz kalır. **Progresif (sıralı) dağıtıcı bloklar**, tek bir noktada tıkanma olduğunda tüm sistemi durdurup operatöre arıza sinyali vererek rulman yanmasını önler.
+
+### 2. Periyodik Kontrol Noktaları
+* Dağıtıcı blok üzerindeki **indikatör piminin** hareketi gözle kontrol edilir.
+* Yağlama zamanlayıcısı (çalışma süresi / bekleme süresi) yaz ve kış viskozitesine göre yeniden ayarlanır.
+    `,
+    checklist: [
+      'Konkasör ve santral otomatik yağlama rezervuar seviyeleri günlük kontrol edildi mi?',
+      'Progresif dağıtıcı blokların indikatör pimleri aktif hareket ediyor mu?'
+    ]
+  }
+];
+
+// ============================================================================
+// 3) UYGULAMA DURUMU VE YÖNETİMİ
+// ============================================================================
+const STATE = {
+  tab: 'magazine',      // 'magazine' | 'welding' | 'lubrication'
+  theme: 'light',       // 'light' | 'sepia' | 'dark'
+  issues: [],
+  currentIssueId: null,
+  selectedWeldingId: 'w-1',
+  selectedLubeId: 'l-1',
+  completedIds: new Set(),
+  searchQuery: ''
+};
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;',">":'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+function loadStorage() {
+  try {
+    const savedTheme = localStorage.getItem('ma_theme_v2');
+    if (savedTheme) STATE.theme = savedTheme;
+    const savedDone = JSON.parse(localStorage.getItem('ma_completed_v2') || '[]');
+    if (Array.isArray(savedDone)) STATE.completedIds = new Set(savedDone);
+  } catch (_) {}
+}
+
+function saveStorage() {
+  try {
+    localStorage.setItem('ma_theme_v2', STATE.theme);
+    localStorage.setItem('ma_completed_v2', JSON.stringify([...STATE.completedIds]));
+  } catch (_) {}
+}
+
+function applyTheme() {
+  document.body.classList.remove('theme-light', 'theme-sepia', 'theme-dark');
+  document.body.classList.add(`theme-${STATE.theme}`);
+  const labels = { light: 'Aydınlık', sepia: 'Sepya', dark: 'Gece' };
+  const lbl = $('#theme-name-label');
+  if (lbl) lbl.textContent = labels[STATE.theme] || 'Aydınlık';
+}
+
+function cycleTheme() {
+  const order = ['light', 'sepia', 'dark'];
+  STATE.theme = order[(order.indexOf(STATE.theme) + 1) % order.length];
+  applyTheme();
+  saveStorage();
+}
+
+function updateGlobalProgress() {
+  const total = WELDING_COURSE.length + LUBRICATION_COURSE.length;
+  const done = [...STATE.completedIds].filter((id) => id.startsWith('w-') || id.startsWith('l-')).length;
+  const el = $('#global-progress-text');
+  if (el) el.textContent = `${done}/${total} Eğitim`;
+}
+
+function toggleComplete(id) {
+  if (STATE.completedIds.has(id)) STATE.completedIds.delete(id);
+  else STATE.completedIds.add(id);
+  saveStorage();
+  updateGlobalProgress();
+  render();
+}
+
+function renderMd(md) {
+  const raw = String(md || '');
+  if (window.marked && window.DOMPurify) {
+    return window.DOMPurify.sanitize(window.marked.parse(raw, { gfm: true }));
+  }
+  return raw.split(/\n{2,}/).map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
+}
+
+function sanitizeSvg(svg) {
+  if (!svg) return '';
+  if (window.DOMPurify) {
+    return window.DOMPurify.sanitize(svg, { USE_PROFILES: { svg: true, svgFilters: true } });
+  }
+  return /<script|on\w+=/i.test(svg) ? '' : svg;
+}
+
+async function fetchIssues() {
+  try {
+    const res = await fetch('data/issues.json', { cache: 'no-store' });
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data)) return data;
     }
-    function shortTopic(t) { return String(t || "").split(":")[0].split("(")[0].trim(); }
+  } catch (_) {}
+  return new Promise((resolve) => {
+    const s = document.createElement('script');
+    s.src = 'data/issues.js?v=' + Date.now();
+    s.onload = () => resolve(Array.isArray(window.MAKINE_ISSUES) ? window.MAKINE_ISSUES : []);
+    s.onerror = () => resolve([]);
+    document.head.appendChild(s);
+  });
+}
 
-    function renderMarkdown(md) {
-      md = String(md || "");
-      if (window.marked && window.DOMPurify) {
-        const html = window.marked.parse(md, { gfm: true, breaks: false });
-        return window.DOMPurify.sanitize(html);
-      }
-      return md.split(/\n{2,}/).map((b) => {
-        const h = b.match(/^#{1,6}\s+(.*)/);
-        return h ? `<h3>${esc(h[1])}</h3>` : `<p>${esc(b).replace(/\n/g, "<br>")}</p>`;
-      }).join("");
-    }
+// ============================================================================
+// 4) GÖRÜNÜM OLUŞTURUCULAR (RENDERERS)
+// ============================================================================
+function updateNavStyles() {
+  document.querySelectorAll('.nav-tab').forEach((btn) => {
+    const active = btn.dataset.tab === STATE.tab;
+    btn.className = `nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-2 ${
+      active ? 'bg-amber-500 text-slate-950 font-semibold shadow-sm' : 'text-slate-300 hover:text-white hover:bg-slate-700/60'
+    }`;
+  });
+  document.querySelectorAll('.nav-tab-mobile').forEach((btn) => {
+    const active = btn.dataset.tab === STATE.tab;
+    btn.className = `nav-tab-mobile flex-1 py-1.5 px-2 rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 ${
+      active ? 'bg-amber-500 text-slate-950 font-bold' : 'text-slate-300'
+    }`;
+  });
+}
 
-    function sanitizeSvg(svg) {
-      if (!svg) return "";
-      if (window.DOMPurify) {
-        return window.DOMPurify.sanitize(svg, { USE_PROFILES: { svg: true, svgFilters: true } });
-      }
-      return /<script|on\w+=/i.test(svg) ? "" : svg;
-    }
+function renderMagazineView() {
+  const issues = STATE.issues;
+  if (!issues.length) {
+    return `
+      <div class="themed-card border rounded-2xl p-10 text-center max-w-2xl mx-auto shadow-sm">
+        <div class="w-14 h-14 rounded-2xl bg-amber-500/15 text-amber-600 flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="newspaper" class="w-7 h-7"></i>
+        </div>
+        <h2 class="text-xl font-bold mb-2">Günlük Dergi Sayıları Yükleniyor</h2>
+        <p class="themed-muted text-sm">Henüz yayınlanmış sayı bulunamadı veya veri dosyası okunamadı.</p>
+      </div>`;
+  }
 
-    async function loadIssues() {
-      try {
-        const res = await fetch("data/issues.json", { cache: "no-store" });
-        if (!res.ok) throw new Error(res.status);
-        const data = await res.json();
-        if (Array.isArray(data)) return data;
-      } catch (_) {}
-      return new Promise((resolve) => {
-        const s = document.createElement("script");
-        s.src = "data/issues.js?v=" + Date.now();
-        s.onload = () => resolve(Array.isArray(window.MAKINE_ISSUES) ? window.MAKINE_ISSUES : []);
-        s.onerror = () => resolve([]);
-        document.head.appendChild(s);
-      });
-    }
+  const issue = issues.find((i) => String(i.id) === String(STATE.currentIssueId)) || issues[0];
+  STATE.currentIssueId = issue.id;
+  const svg = sanitizeSvg(issue.svg);
+  const sources = (issue.sources || []).filter((s) => /^https?:\/\//i.test(s.url || ''));
 
-    function renderFilters() {
-      const rounds = [...new Set(state.issues.map((i) => i.round || 1))].sort((a, b) => a - b);
-      const opts = [["all", "Tümü"], ["qa", "Kaynak S-C"], ...rounds.map((r) => [String(r), `${r}. Tur`])];
-      $("#round-filters").innerHTML = opts.map(([v, l]) =>
-        `<button type="button" class="chip ${state.round === v ? "active" : ""}" data-round="${v}" id="filter-round-${v}">${l}</button>`
-      ).join("");
-    }
+  const sidebarItems = issues.map((item) => {
+    const active = String(item.id) === String(issue.id);
+    return `
+      <button data-issue-id="${item.id}" class="issue-select-btn w-full text-left p-3 rounded-xl border transition ${
+        active
+          ? 'bg-amber-500/10 border-amber-500 shadow-sm'
+          : 'themed-card border-transparent hover:border-slate-300/60'
+      }">
+        <div class="flex items-center justify-between text-[11px] font-semibold mb-1">
+          <span class="text-amber-600">SAYI #${item.day ?? item.id}</span>
+          <span class="themed-muted">${esc(item.date)}</span>
+        </div>
+        <div class="font-semibold text-sm line-clamp-2 leading-snug">${esc(item.title)}</div>
+        <div class="text-[11px] themed-muted mt-1 truncate">${esc(String(item.topic || '').split(':')[0])}</div>
+      </button>`;
+  }).join('');
 
-    function renderSidebar() {
-      const total = state.issues.length;
-      const latest = state.issues[0];
-      $("#stat-total").textContent = total;
-      $("#stat-round").textContent = latest ? latest.round || 1 : 1;
-      $("#stat-topics").textContent = new Set(state.issues.map((i) => i.topic)).size;
-
-      const q = norm(state.query);
-      const list = state.issues.filter((i) => {
-        if (state.round === "qa" && !i.welding_is_qa) return false;
-        if (state.round !== "all" && state.round !== "qa" && String(i.round || 1) !== state.round) return false;
-        if (!q) return true;
-        return norm([i.title, i.topic, i.summary, i.welding_module, i.welding_md, (i.key_terms || []).join(" ")].join(" ")).includes(q);
-      });
-
-      if (!list.length) {
-        $("#issue-list").innerHTML = `<div class="sb-empty">${total ? "Aramanızla eşleşen sayı bulunamadı." : "Arşiv henüz boş. İlk sayı yakında."}</div>`;
-        return;
-      }
-
-      let html = "", lastMonth = "";
-      for (const i of list) {
-        const d = parseDate(i.date);
-        const month = d ? `${TR_MONTHS[d.getMonth()]} ${d.getFullYear()}` : "Tarihsiz";
-        if (month !== lastMonth) { html += `<div class="sb-month">${month}</div>`; lastMonth = month; }
-        const r = i.round || 1;
-        html += `
-          <button type="button" class="issue-link ${i.id === state.currentId ? "active" : ""}" data-id="${i.id}" id="issue-link-${i.id}">
-            <span class="il-no">No.<b>${i.day ?? i.id}</b></span>
-            <span>
-              <span class="il-meta">
-                ${d ? `${d.getDate()} ${TR_MONTHS_SHORT[d.getMonth()]}` : ""}
-                <span class="il-round r${Math.min(r, 3)}">${r}. TUR</span>
-                ${i.welding_is_qa ? `<span class="il-qa">KAYNAK S-C</span>` : ""}
-              </span>
-              <span class="il-title">${esc(i.title)}</span>
-              <span class="il-topic">${esc(shortTopic(i.topic))}</span>
-            </span>
-          </button>`;
-      }
-      $("#issue-list").innerHTML = html;
-    }
-
-    const ICONS = {
-      globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
-      gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
-      blueprint: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16M12 13h5M12 16h3"/></svg>',
-      spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
-    };
-
-    function renderEdition(issue) {
-      const latest = state.issues[0];
-      const isLatest = latest && issue && latest.id === issue.id;
-      if (!issue) {
-        $("#edition-bar").innerHTML = `<span><i class="dot"></i> İlk sayı hazırlanıyor</span><span>Tur 1 / Gün 0</span>`;
-        return;
-      }
-      $("#edition-bar").innerHTML = `
-        <span><i class="dot"></i> Sayı No. ${pad(issue.day ?? issue.id)}</span>
-        <span>${esc(issue.date_display || issue.date)}</span>
-        <span>${issue.round || 1}. Tur · Gün ${issue.day_in_round ?? "—"}/${DAYS_PER_ROUND}</span>
-        ${isLatest ? `<span class="live"><i class="dot"></i> Son Sayı</span>` : `<span>Arşiv</span>`}`;
-    }
-
-    function renderCurriculum(issue) {
-      const dayIn = issue.day_in_round || 1;
-      const pct = Math.min(dayIn / DAYS_PER_ROUND, 1);
-      const C = 2 * Math.PI * 62;
-      const idx = issue.topic_index ?? 0;
-      const segs = Array.from({ length: TOTAL_TOPICS }, (_, k) =>
-        `<i class="${k < idx ? "done" : k === idx ? "now" : ""}" title="Konu ${k + 1}"></i>`).join("");
-      return `
-        <aside class="curriculum reveal d3" aria-label="Müfredat ilerlemesi">
-          <h3>Müfredat Durumu</h3>
-          <div class="gauge">
-            <svg viewBox="0 0 150 150"><circle class="gauge-track" cx="75" cy="75" r="62"/>
-              <circle class="gauge-fill" cx="75" cy="75" r="62" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-target="${C * (1 - pct)}"/></svg>
-            <div class="gauge-label"><div><b>${dayIn}</b><span>/ ${DAYS_PER_ROUND} gün</span></div></div>
+  return `
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Sol Arşiv Sütunu -->
+      <aside class="lg:col-span-4 xl:col-span-3 space-y-4">
+        <div class="themed-card border rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider themed-muted">Yayın Arşivi</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700">${issues.length} Sayı</span>
           </div>
-          <div>
-            <div class="seg-wrap">
-              <div class="seg-title"><span>Konu döngüsü</span><span>${idx + 1}/${TOTAL_TOPICS}</span></div>
-              <div class="segments">${segs}</div>
-            </div>
-            <p class="cur-note"><b>${issue.round || 1}. Tur</b> · Bu konunun bu turdaki <b>${issue.depth || 1}.</b> işlenişi.</p>
+          <div class="space-y-2 max-h-[68vh] overflow-y-auto pr-1">
+            ${sidebarItems}
           </div>
-        </aside>`;
-    }
+        </div>
+      </aside>
 
-    function renderIssue(issue) {
-      const content = $("#content");
-      renderEdition(issue);
+      <!-- Sağ Makale İçeriği -->
+      <article class="lg:col-span-8 xl:col-span-9 space-y-6">
+        <!-- Başlık Kartı -->
+        <div class="themed-card border rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold mb-3">
+            <span class="px-2.5 py-1 rounded-md bg-amber-500 text-slate-950 font-bold">Sayı #${issue.day ?? issue.id}</span>
+            <span class="px-2.5 py-1 rounded-md themed-subtle border themed-muted">${esc(issue.date_display || issue.date)}</span>
+            <span class="px-2.5 py-1 rounded-md themed-subtle border text-amber-700">${esc(String(issue.topic || '').split(':')[0])}</span>
+          </div>
+          <h1 class="font-serif-editorial text-2xl sm:text-3xl font-bold leading-tight mb-3">
+            ${esc(issue.title)}
+          </h1>
+          ${issue.summary ? `<p class="themed-muted text-base sm:text-lg leading-relaxed mb-4">${esc(issue.summary)}</p>` : ''}
+          ${(issue.key_terms || []).length ? `
+            <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-200/50">
+              ${issue.key_terms.map((t) => `<span class="font-mono-code text-xs px-2.5 py-1 rounded-md themed-subtle border">${esc(t)}</span>`).join('')}
+            </div>` : ''}
+        </div>
 
-      if (!issue) {
-        content.innerHTML = `
-          <section class="empty reveal d1">
-            <div class="press">${ICONS.gear}</div>
-            <h2>İlk sayı matbaada.</h2>
-            <p>Arşiv henüz boş. Yayın motorunu çalıştırdığınızda sayılar burada yayımlanacak.</p>
-          </section>`;
-        return;
-      }
+        <!-- Bölüm 1: Küresel İstihbarat -->
+        ${issue.intelligence_md ? `
+        <section class="themed-card border rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div class="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-amber-600 mb-4">
+            <i data-lucide="globe" class="w-4 h-4"></i>
+            <span>Bölüm I · Küresel İstihbarat &amp; Saha Nabzı</span>
+          </div>
+          <div class="md-content">${renderMd(issue.intelligence_md)}</div>
+          ${sources.length ? `
+            <div class="mt-6 pt-4 border-t border-slate-200/50">
+              <div class="text-xs font-bold uppercase tracking-wider themed-muted mb-2">Kaynaklar</div>
+              <ul class="text-xs space-y-1 themed-muted">
+                ${sources.map((s) => `<li>• <a href="${esc(s.url)}" target="_blank" rel="noopener" class="underline hover:text-amber-600">${esc(s.title || s.url)}</a></li>`).join('')}
+              </ul>
+            </div>` : ''}
+        </section>` : ''}
 
-      const sorted = state.issues;
-      const pos = sorted.findIndex((i) => i.id === issue.id);
-      const newer = sorted[pos - 1], older = sorted[pos + 1];
-      const no = issue.day ?? issue.id;
-      const terms = (issue.key_terms || []).map((t) => `<span class="term">${esc(t)}</span>`).join("");
-      const svg = sanitizeSvg(issue.svg);
-      const sources = (issue.sources || []).filter((s) => /^https?:\/\//i.test(s.url || ""));
+        <!-- Bölüm 2: Teknik Akademi + SVG Şema -->
+        <section class="themed-card border rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div class="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-sky-600 mb-4">
+            <i data-lucide="cpu" class="w-4 h-4"></i>
+            <span>Bölüm II · Teknik Akademi &amp; Mühendislik Analizi</span>
+          </div>
 
-      content.innerHTML = `
-        <article id="issue-${issue.id}">
-          <section class="hero">
-            <div>
-              <span class="kicker reveal d1">${ICONS.gear.replace('<svg', '<svg width="14" height="14"')} ${esc(shortTopic(issue.topic))}</span>
-              <h2 class="reveal d2">${esc(issue.title)}</h2>
-              ${issue.summary ? `<p class="deck reveal d3">${esc(issue.summary)}</p>` : ""}
-              <div class="byline reveal d3">
-                <span>Hazırlayan: <b>Makine Ajansı Yayın Masası</b></span>
-                <span>·</span><span>${esc(issue.topic)}</span>
+          ${svg ? `
+            <figure class="my-5 rounded-xl overflow-hidden border border-slate-800 bg-slate-900 shadow-md">
+              <div class="px-4 py-2 bg-slate-800 text-slate-300 text-xs font-mono-code flex items-center justify-between">
+                <span>TEKNİK ŞEMA · NO. ${issue.day ?? issue.id}</span>
+                <span class="text-amber-400">Büyütmek için tıklayın</span>
               </div>
-              ${terms ? `<div class="terms reveal d4">${terms}</div>` : ""}
-            </div>
-            ${renderCurriculum(issue)}
-          </section>
+              <div id="open-svg-lightbox" class="p-4 svg-box cursor-zoom-in">${svg}</div>
+              ${issue.diagram_caption ? `<figcaption class="px-4 py-2.5 text-xs text-slate-300 bg-slate-950/60 border-t border-slate-800">${esc(issue.diagram_caption)}</figcaption>` : ''}
+            </figure>` : ''}
 
-          ${issue.intelligence_md ? `
-          <section class="section intel reveal d4" id="section-intel">
-            <div class="section-head">
-              <span class="tag">${ICONS.globe} Küresel İstihbarat</span>
-              <span class="line"></span><span class="num">Bölüm I</span>
-            </div>
-            <div class="md">${renderMarkdown(issue.intelligence_md)}</div>
-            ${sources.length ? `
-              <div class="sources"><h4>Kaynaklar</h4><ol>
-                ${sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title || s.url)}</a></li>`).join("")}
-              </ol></div>` : ""}
-          </section>` : ""}
+          <div class="md-content">${renderMd(issue.academy_md)}</div>
+        </section>
 
-          <section class="section academy" id="section-academy">
-            <div class="section-head">
-              <span class="tag">${ICONS.blueprint} Teknik Akademi</span>
-              <span class="line"></span><span class="num">Bölüm II</span>
+        <!-- Bölüm 3: Kaynak Mühendisliği (Varsa) -->
+        ${issue.welding_md ? `
+        <section class="themed-card border border-l-4 border-l-orange-500 rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
+              <i data-lucide="flame" class="w-4 h-4"></i>
+              <span>Bölüm III · Kaynak Mühendisliği Masası</span>
             </div>
-            <figure class="figure" id="figure-${issue.id}">
-              <div class="figure-bar"><span class="lights"><i></i><i></i><i></i></span><span>Teknik Şema · No. ${pad(no)}</span><span>${svg ? "Büyütmek için tıklayın" : ""}</span></div>
-              ${svg ? `<div class="figure-canvas" id="figure-canvas" title="Büyütmek için tıklayın">${svg}</div>`
-                    : `<div class="figure-empty">Bu sayı için şema üretilemedi.</div>`}
-              ${issue.diagram_caption ? `<figcaption><b>ŞEKİL ${no}</b>${esc(issue.diagram_caption)}</figcaption>` : ""}
-            </figure>
-            <div class="md">${renderMarkdown(issue.academy_md)}</div>
-          </section>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${issue.welding_is_qa ? 'bg-orange-500 text-white' : 'themed-subtle border'}">
+              ${issue.welding_is_qa ? '3 Günde Bir Soru-Cevap' : esc(issue.welding_module || 'Saha Kaynak')}
+            </span>
+          </div>
+          <div class="md-content">${renderMd(issue.welding_md)}</div>
+        </section>` : ''}
+      </article>
+    </div>`;
+}
 
-          ${issue.welding_md ? `
-          <section class="section welding" id="section-welding">
-            <div class="section-head">
-              <span class="tag">${ICONS.spark} Kaynak Mühendisliği</span>
-              <span class="line"></span><span class="num">Bölüm III</span>
-            </div>
-            <div class="welding-box">
-              <span class="welding-badge ${issue.welding_is_qa ? "" : "mod"}">
-                ${issue.welding_is_qa ? "3 Günde Bir Saha Soru-Cevap Özel Eki" : esc(issue.welding_module || "Saha Kaynak Mühendisliği")}
-              </span>
-              <div class="md">${renderMarkdown(issue.welding_md)}</div>
-            </div>
-          </section>` : ""}
+function renderCourseView(courseList, selectedIdKey, badgeColor, iconName, courseTitle, courseDesc) {
+  const currentId = STATE[selectedIdKey];
+  const mod = courseList.find((m) => m.id === currentId) || courseList[0];
+  STATE[selectedIdKey] = mod.id;
 
-          <nav class="pager" aria-label="Sayılar arası gezinme">
-            <button type="button" class="prev" id="pager-prev" ${older ? `data-id="${older.id}"` : "disabled"}>
-              <small>← Önceki Sayı</small><span>${older ? esc(older.title) : "Bu ilk sayı"}</span>
+  const doneCount = courseList.filter((m) => STATE.completedIds.has(m.id)).length;
+  const pct = Math.round((doneCount / courseList.length) * 100);
+  const isDone = STATE.completedIds.has(mod.id);
+
+  const listHtml = courseList.map((item) => {
+    const active = item.id === mod.id;
+    const completed = STATE.completedIds.has(item.id);
+    return `
+      <button data-mod-id="${item.id}" data-key="${selectedIdKey}" class="mod-select-btn w-full text-left p-3 rounded-xl border transition flex items-start gap-3 ${
+        active
+          ? 'bg-amber-500/10 border-amber-500 shadow-sm'
+          : 'themed-card border-transparent hover:border-slate-300/60'
+      }">
+        <div class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${
+          completed ? 'bg-emerald-500 text-white' : active ? 'bg-amber-500 text-slate-950' : 'themed-subtle themed-muted'
+        }">
+          ${completed ? '✓' : item.no}
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="text-xs font-semibold leading-snug line-clamp-2">${esc(item.title)}</div>
+          <div class="text-[11px] themed-muted mt-1 flex items-center gap-2">
+            <span>${esc(item.duration)}</span>
+            <span>·</span>
+            <span>${esc(item.level)}</span>
+          </div>
+        </div>
+      </button>`;
+  }).join('');
+
+  const idx = courseList.findIndex((m) => m.id === mod.id);
+  const prevMod = courseList[idx - 1];
+  const nextMod = courseList[idx + 1];
+
+  return `
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Sol Modül Listesi -->
+      <aside class="lg:col-span-4 xl:col-span-4 space-y-4">
+        <div class="themed-card border rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-2">
+            <div class="w-8 h-8 rounded-lg ${badgeColor} text-white flex items-center justify-center shrink-0">
+              <i data-lucide="${iconName}" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h2 class="font-bold text-sm leading-tight">${esc(courseTitle)}</h2>
+              <p class="text-[11px] themed-muted">${esc(courseDesc)}</p>
+            </div>
+          </div>
+
+          <!-- İlerleme Çubuğu -->
+          <div class="mt-3 mb-4">
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span class="themed-muted">Tamamlanan: ${doneCount}/${courseList.length}</span>
+              <span class="text-emerald-600">%${pct}</span>
+            </div>
+            <div class="h-2 rounded-full themed-subtle overflow-hidden">
+              <div class="h-full bg-emerald-500 transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5 max-h-[62vh] overflow-y-auto pr-1">
+            ${listHtml}
+          </div>
+        </div>
+      </aside>
+
+      <!-- Sağ Ders İçeriği -->
+      <section class="lg:col-span-8 xl:col-span-8 space-y-5">
+        <div class="themed-card border rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 text-xs font-semibold">
+              <span class="px-2.5 py-1 rounded-md bg-amber-500 text-slate-950 font-bold">Bölüm ${mod.no} / ${courseList.length}</span>
+              <span class="px-2.5 py-1 rounded-md themed-subtle border themed-muted">${esc(mod.level)}</span>
+              <span class="px-2.5 py-1 rounded-md themed-subtle border themed-muted">${esc(mod.duration)}</span>
+            </div>
+            <button data-complete-id="${mod.id}" class="toggle-complete-btn px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${
+              isDone
+                ? 'bg-emerald-500 text-white'
+                : 'themed-subtle border hover:border-emerald-500'
+            }">
+              <i data-lucide="${isDone ? 'check-circle-2' : 'circle'}" class="w-4 h-4"></i>
+              <span>${isDone ? 'Tamamlandı' : 'Okundu İşaretle'}</span>
             </button>
-            <button type="button" class="next" id="pager-next" ${newer ? `data-id="${newer.id}"` : "disabled"}>
-              <small>Sonraki Sayı →</small><span>${newer ? esc(newer.title) : "En güncel sayıdasınız"}</span>
+          </div>
+
+          <h1 class="font-serif-editorial text-2xl sm:text-3xl font-bold leading-tight mb-3">
+            ${esc(mod.title)}
+          </h1>
+          <p class="themed-muted text-base leading-relaxed pb-5 border-b border-slate-200/50">
+            ${esc(mod.summary)}
+          </p>
+
+          <div class="md-content mt-6">
+            ${renderMd(mod.content)}
+          </div>
+
+          <!-- Saha Kontrol Listesi -->
+          ${(mod.checklist || []).length ? `
+            <div class="mt-8 p-5 rounded-xl themed-subtle border">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-3 flex items-center gap-2">
+                <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+                <span>Saha &amp; Atölye Kontrol Listesi</span>
+              </div>
+              <ul class="space-y-2 text-sm">
+                ${mod.checklist.map((c) => `
+                  <li class="flex items-start gap-2.5">
+                    <input type="checkbox" class="mt-1 accent-amber-500 rounded" />
+                    <span>${esc(c)}</span>
+                  </li>`).join('')}
+              </ul>
+            </div>` : ''}
+
+          <!-- Önceki / Sonraki Bölüm Geçişi -->
+          <div class="mt-8 pt-5 border-t border-slate-200/50 flex items-center justify-between gap-3">
+            <button ${prevMod ? `data-mod-id="${prevMod.id}" data-key="${selectedIdKey}"` : 'disabled'}
+              class="mod-select-btn px-4 py-2 rounded-xl border text-xs font-semibold transition ${prevMod ? 'themed-card hover:border-amber-500' : 'opacity-40 cursor-not-allowed'}">
+              ← Önceki Bölüm
             </button>
-          </nav>
+            <button ${nextMod ? `data-mod-id="${nextMod.id}" data-key="${selectedIdKey}"` : 'disabled'}
+              class="mod-select-btn px-4 py-2 rounded-xl border text-xs font-semibold transition ${nextMod ? 'bg-slate-900 text-white hover:bg-slate-800' : 'opacity-40 cursor-not-allowed'}">
+              Sonraki Bölüm →
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>`;
+}
 
-          <footer class="colophon">
-            <span class="orn">◆◆◆</span>
-            Makine Ajansı · Sayı ${no} · ${esc(issue.model || "")} ile hazırlanmıştır.<br>
-            Saha uygulamalarında üretici kılavuzları, WPS prosedürleri ve yürürlükteki mevzuat esas alınmalıdır.
-          </footer>
-        </article>`;
+function render() {
+  updateNavStyles();
+  const root = $('#app-root');
+  if (STATE.tab === 'magazine') {
+    root.innerHTML = renderMagazineView();
+  } else if (STATE.tab === 'welding') {
+    root.innerHTML = renderCourseView(
+      WELDING_COURSE,
+      'selectedWeldingId',
+      'bg-orange-600',
+      'flame',
+      'Şantiye Kaynak Tekniği',
+      '10 Bölümlük Saha & Atölye Rehberi'
+    );
+  } else if (STATE.tab === 'lubrication') {
+    root.innerHTML = renderCourseView(
+      LUBRICATION_COURSE,
+      'selectedLubeId',
+      'bg-sky-600',
+      'droplets',
+      'Yağlama & Yakıt Sistemleri',
+      '10 Bölümlük Filo Bakım Rehberi'
+    );
+  }
+  if (window.lucide) window.lucide.createIcons();
+}
 
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        const g = content.querySelector(".gauge-fill");
-        if (g) g.style.strokeDashoffset = g.dataset.target;
-      }));
+// ============================================================================
+// 5) ETKİLEŞİMLER VE BAŞLATMA
+// ============================================================================
+function bindEvents() {
+  document.addEventListener('click', (e) => {
+    const tabBtn = e.target.closest('[data-tab]');
+    if (tabBtn) {
+      STATE.tab = tabBtn.dataset.tab;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
     }
 
-    function select(id, { scroll = true, push = true } = {}) {
-      const issue = state.issues.find((i) => String(i.id) === String(id)) || state.issues[0] || null;
-      state.currentId = issue ? issue.id : null;
-      renderIssue(issue);
-      renderSidebar();
-      if (issue) {
-        document.title = `${issue.title} — Makine Ajansı No. ${issue.day ?? issue.id}`;
-        if (push) history.replaceState(null, "", `#sayi-${issue.id}`);
-      }
-      document.body.classList.remove("menu-open");
-      if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
+    const issueBtn = e.target.closest('.issue-select-btn');
+    if (issueBtn) {
+      STATE.currentIssueId = issueBtn.dataset.issueId;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
     }
 
-    function idFromHash() {
-      const m = location.hash.match(/sayi-(\d+)/);
-      return m ? m[1] : null;
+    const modBtn = e.target.closest('.mod-select-btn[data-mod-id]');
+    if (modBtn) {
+      STATE[modBtn.dataset.key] = modBtn.dataset.modId;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
     }
 
-    function applyTheme(t) {
-      document.documentElement.dataset.theme = t;
-      $("#theme-label").textContent = t === "night" ? "Gündüz" : "Gece";
-      document.querySelector('meta[name="theme-color"]').content = t === "night" ? "#12110e" : "#f4efe6";
-      try { localStorage.setItem("ma-theme", t); } catch (_) {}
-    }
-    const toggleTheme = () => applyTheme(document.documentElement.dataset.theme === "night" ? "paper" : "night");
-
-    function bind() {
-      $("#issue-list").addEventListener("click", (e) => {
-        const b = e.target.closest(".issue-link"); if (b) select(b.dataset.id);
-      });
-      $("#content").addEventListener("click", (e) => {
-        const p = e.target.closest(".pager button[data-id]"); if (p) return select(p.dataset.id);
-        const fig = e.target.closest("#figure-canvas");
-        if (fig) { $("#lightbox-inner").innerHTML = fig.innerHTML; $("#lightbox").classList.add("open"); }
-      });
-      $("#lightbox").addEventListener("click", () => $("#lightbox").classList.remove("open"));
-      $("#round-filters").addEventListener("click", (e) => {
-        const c = e.target.closest(".chip"); if (!c) return;
-        state.round = c.dataset.round; renderFilters(); renderSidebar();
-      });
-      $("#archive-search").addEventListener("input", (e) => { state.query = e.target.value; renderSidebar(); });
-      $("#brand-link").addEventListener("click", (e) => { e.preventDefault(); if (state.issues[0]) select(state.issues[0].id); });
-      $("#theme-toggle").addEventListener("click", toggleTheme);
-      $("#theme-toggle-mobile").addEventListener("click", toggleTheme);
-      $("#menu-toggle").addEventListener("click", () => document.body.classList.add("menu-open"));
-      $("#backdrop").addEventListener("click", () => document.body.classList.remove("menu-open"));
-      window.addEventListener("hashchange", () => { const id = idFromHash(); if (id && String(id) !== String(state.currentId)) select(id, { push: false }); });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") { $("#lightbox").classList.remove("open"); document.body.classList.remove("menu-open"); }
-        if (e.target.matches("input, textarea")) return;
-        if (e.key === "ArrowLeft") $("#pager-prev:not([disabled])")?.click();
-        if (e.key === "ArrowRight") $("#pager-next:not([disabled])")?.click();
-      });
-      window.addEventListener("scroll", () => {
-        const h = document.documentElement;
-        const max = h.scrollHeight - h.clientHeight;
-        $("#reading-progress").style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
-      }, { passive: true });
+    const compBtn = e.target.closest('.toggle-complete-btn');
+    if (compBtn) {
+      toggleComplete(compBtn.dataset.completeId);
+      return;
     }
 
-    async function init() {
-      let saved = null; try { saved = localStorage.getItem("ma-theme"); } catch (_) {}
-      applyTheme(saved || "paper");
-
-      const now = new Date();
-      $("#mh-date").textContent = `${now.getDate()} ${TR_MONTHS[now.getMonth()]} ${now.getFullYear()}`;
-
-      bind();
-      const raw = await loadIssues();
-      state.issues = raw.filter((i) => i && i.id != null).sort((a, b) => (b.day ?? b.id) - (a.day ?? a.id));
-      renderFilters();
-      select(idFromHash(), { scroll: false, push: !!state.issues.length });
+    const svgBox = e.target.closest('#open-svg-lightbox');
+    if (svgBox) {
+      $('#svg-modal-inner').innerHTML = svgBox.innerHTML;
+      $('#svg-modal').classList.remove('hidden');
+      $('#svg-modal').classList.add('flex');
+      return;
     }
 
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-    else init();
-  })();
-  </script>
+    if (e.target.closest('#svg-modal')) {
+      $('#svg-modal').classList.add('hidden');
+      $('#svg-modal').classList.remove('flex');
+    }
+  });
+
+  $('#brand-home').addEventListener('click', (e) => {
+    e.preventDefault();
+    STATE.tab = 'magazine';
+    render();
+  });
+
+  $('#theme-cycle-btn').addEventListener('click', cycleTheme);
+
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    const pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+    $('#reading-progress-bar').style.width = `${pct}%`;
+  }, { passive: true });
+}
+
+async function init() {
+  loadStorage();
+  applyTheme();
+  updateGlobalProgress();
+  bindEvents();
+
+  const rawIssues = await fetchIssues();
+  STATE.issues = rawIssues
+    .filter((i) => i && i.id != null)
+    .sort((a, b) => (b.day ?? b.id) - (a.day ?? a.id));
+
+  render();
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+</script>
 </body>
 </html>
